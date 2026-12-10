@@ -92,8 +92,9 @@
       align-items: center;
       gap: 6px;
     }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
     .btn-primary { background: var(--primary); color: #fff; }
-    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-primary:hover:not(:disabled) { background: var(--primary-dark); }
     .btn-teal { background: var(--accent); color: #fff; }
     .btn-outline { background: #fff; border: 1px solid var(--border); color: var(--text); }
     .btn-warn { background: #d97706; color: #fff; }
@@ -127,6 +128,15 @@
       background: var(--primary);
       color: #fff;
       border-color: var(--primary);
+    }
+    .date-pill.future-pill {
+      background: #f1f5f9;
+      color: #64748b;
+      border-style: dashed;
+    }
+    .date-pill.future-pill.active {
+      background: #475569;
+      color: #fff;
     }
     .date-input {
       padding: 6px 10px;
@@ -181,6 +191,8 @@
     table.mr3 tbody tr:hover { background: #eff6ff; }
     table.mr3 tbody tr.pending-row { background: #fffbeb; }
     table.mr3 tbody tr.pending-row:hover { background: #fef3c7; }
+    table.mr3 tbody tr.locked-row { background: #f8fafc; color: #64748b; cursor: not-allowed; }
+    table.mr3 tbody tr.locked-row:hover { background: #f1f5f9; }
     table.mr3 td.fac-name {
       text-align: left;
       font-weight: 700;
@@ -220,6 +232,17 @@
       box-shadow: 0 0 0 3px rgba(15,76,129,0.12);
     }
 
+    .today-badge {
+      display: inline-block;
+      background: #dbeafe;
+      color: #1e40af;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 6px;
+      border: 1px solid #93c5fd;
+    }
+
     .live-calc-bar {
       background: #eff6ff;
       border: 1px solid #bfdbfe;
@@ -237,6 +260,7 @@
       padding: 10px 14px;
       border-radius: 8px;
       font-size: 13px;
+      font-weight: 600;
       margin-bottom: 12px;
       display: none;
     }
@@ -296,6 +320,7 @@
     <p>Leprosy Case Detection Campaign • Annexure-XV / Form MR3 (Live Cloud Sync)</p>
   </div>
   <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+    <span id="todayTopBadge" class="status-pill">📅 Today (IST): --</span>
     <span id="dbStatus" class="status-pill">Connecting to Supabase...</span>
     <button class="btn btn-outline" style="padding:6px 10px;font-size:12px;" onclick="loadFromSupabase()">↻ Refresh</button>
   </div>
@@ -334,7 +359,7 @@
     <div class="meta-strip">
       <span>Name of District: JHALAWAR</span>
       <span>Block: DAG</span>
-      <span id="reportDateLabel">Date: 10.12.2026</span>
+      <span id="reportDateLabel">Date: --</span>
       <span>Form: MR3 (LCDC)</span>
     </div>
 
@@ -376,7 +401,7 @@
       </table>
     </div>
     <p class="no-print" style="font-size:11.5px;color:#64748b;margin-top:8px;">
-      💡 Tip: Kisi bhi Sanstha (SDH/CHC/PHC) ki row par click karke us date ka data seedha add ya edit karein. Yellow row = aaj ki entry pending hai.
+      💡 Tip: Aaj ya pichhli date ki kisi bhi Sanstha row par click karke data add/edit karein. Future dates (🔒) par advance entry allowed nahi hai.
     </p>
 
     <div class="print-signatures">
@@ -391,15 +416,18 @@
     <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;border-bottom:1px solid #e2e8f0;padding-bottom:10px;">
       <div>
         <h2 style="font-size:16px;color:var(--primary);">Daily Facility Entry Form (Supabase Live Save)</h2>
-        <p style="font-size:12px;color:var(--muted);">Date aur Health Facility chunein — save karte hi sabhi devices par cumulative report apne-aap update ho jayegi.</p>
+        <p style="font-size:12px;color:var(--muted);">Sirf aaj ya pichhli tareekh ki entry allowed hai — agle din ki advance entry ek din pehle nahi ho sakti.</p>
       </div>
-      <button class="btn btn-outline" onclick="switchTab('report')">← Back to Report</button>
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <span id="todayEntryBadge" class="today-badge">Aaj ki Date: --</span>
+        <button class="btn btn-outline" onclick="switchTab('report')">← Back to Report</button>
+      </div>
     </div>
 
     <div class="form-grid" style="background:#f8fafc;padding:12px;border-radius:8px;border:1px solid #e2e8f0;">
       <div class="field">
-        <label>Reporting Date *</label>
-        <input type="date" id="entryDate" onchange="populateEntryForm()" />
+        <label>Reporting Date * (Max: Aaj ki Date)</label>
+        <input type="date" id="entryDate" onchange="populateEntryForm()" oninput="populateEntryForm()" />
       </div>
       <div class="field">
         <label>Name of SDH / CHC / PHC *</label>
@@ -472,7 +500,7 @@
 </div>
 
 <div class="footer">
-  LCDC Daily Reporting System (Form MR3 / Annexure-XV) • Block Dag, District Jhalawar • Powered by Ashish
+  LCDC Daily Reporting System (Form MR3 / Annexure-XV) • Block Dag, District Jhalawar • Powered by Supabase Live Cloud
 </div>
 
 <script>
@@ -512,13 +540,55 @@
     { report_date: "2026-12-10", facility_id: 7, facility_name: "PHC Unhel Nageshwar", teams: 22, houses_visited: 400, l_houses: 400, x_houses: 0, persons_l: 1662, x_converted_l: 0, persons_x: 0, x_left: 0, l_checked_sup: 28, unexamined_sup: 0, suspects: 0 }
   ];
 
+  // Get exact YYYY-MM-DD in India Standard Time (Asia/Kolkata)
+  function getISTDateString(dateObj = new Date()) {
+    return new Intl.DateTimeFormat("en-CA", {
+      timeZone: "Asia/Kolkata",
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit"
+    }).format(dateObj);
+  }
+
+  let TODAY_IST = getISTDateString();
   let allRecords = [];
-  let selectedDate = "2026-12-10";
+  let selectedDate = TODAY_IST;
 
   function formatDisplayDate(iso) {
     if (!iso) return "";
     const [y, m, d] = iso.split("-");
     return `${d}.${m}.${y}`;
+  }
+
+  function isFutureDate(isoDate) {
+    return Boolean(isoDate && isoDate > TODAY_IST);
+  }
+
+  function applyDateValidationLimits() {
+    document.getElementById("todayTopBadge").textContent = `📅 Today (IST): ${formatDisplayDate(TODAY_IST)}`;
+    document.getElementById("todayEntryBadge").textContent = `Aaj ki Date: ${formatDisplayDate(TODAY_IST)} (Max Allowed)`;
+    const entryInput = document.getElementById("entryDate");
+    entryInput.max = TODAY_IST;
+    if (entryInput.value && isFutureDate(entryInput.value)) {
+      entryInput.value = TODAY_IST;
+    }
+  }
+
+  // Sync TODAY_IST with Supabase server response clock (prevents device clock tampering)
+  async function syncServerTodayIST() {
+    try {
+      const res = await fetch(`${SUPABASE_URL}/rest/v1/`, {
+        method: "HEAD",
+        headers: { apikey: SUPABASE_ANON_KEY }
+      });
+      const serverDateHdr = res.headers.get("date");
+      if (serverDateHdr) {
+        TODAY_IST = getISTDateString(new Date(serverDateHdr));
+      }
+    } catch (e) {
+      TODAY_IST = getISTDateString();
+    }
+    applyDateValidationLimits();
   }
 
   function showBanner(msg, type = "ok", actionHtml = "") {
@@ -532,6 +602,7 @@
   }
 
   async function loadFromSupabase() {
+    await syncServerTodayIST();
     const statusEl = document.getElementById("dbStatus");
     statusEl.className = "status-pill";
     statusEl.textContent = "⏳ Syncing...";
@@ -559,8 +630,6 @@
         "warn",
         `<button class="btn btn-warn" onclick="seedInitialData()">⬆️ Upload Initial Data</button>`
       );
-    } else {
-      hideBanner();
     }
 
     renderDateBar();
@@ -581,23 +650,35 @@
 
   function renderDateBar() {
     const dateSet = new Set(DEFAULT_DATES);
+    dateSet.add(TODAY_IST);
     allRecords.forEach(r => dateSet.add(r.report_date));
     const sortedDates = Array.from(dateSet).sort();
 
     const pillsDiv = document.getElementById("datePills");
-    pillsDiv.innerHTML = sortedDates.map(d => `
-      <button class="date-pill ${d === selectedDate ? 'active' : ''}" onclick="selectDate('${d}')">
-        ${formatDisplayDate(d)}
-      </button>
-    `).join("");
+    pillsDiv.innerHTML = sortedDates.map(d => {
+      const future = isFutureDate(d);
+      return `
+        <button class="date-pill ${d === selectedDate ? 'active' : ''} ${future ? 'future-pill' : ''}"
+                onclick="selectDate('${d}')"
+                title="${future ? 'Advance entry locked (Future Date)' : 'View / Edit Report'}">
+          ${formatDisplayDate(d)} ${future ? '🔒' : ''}
+        </button>
+      `;
+    }).join("");
 
     document.getElementById("customDateInput").value = selectedDate;
-    document.getElementById("reportDateLabel").textContent = `Date: ${formatDisplayDate(selectedDate)}`;
+    document.getElementById("reportDateLabel").textContent =
+      `Date: ${formatDisplayDate(selectedDate)} ${isFutureDate(selectedDate) ? '(Future Date - Locked 🔒)' : ''}`;
   }
 
   function selectDate(d) {
     if (!d) return;
     selectedDate = d;
+    if (isFutureDate(d)) {
+      showBanner(`🔒 ${formatDisplayDate(d)} aane wali tareekh hai — aaj (${formatDisplayDate(TODAY_IST)}) aap agle din ki entry nahi kar sakte.`, "warn");
+    } else {
+      hideBanner();
+    }
     renderDateBar();
     renderReportTable();
   }
@@ -646,6 +727,7 @@
     const rows = computeRowsForDate(selectedDate);
     const tbody = document.getElementById("mr3Body");
     const tfoot = document.getElementById("mr3Foot");
+    const future = isFutureDate(selectedDate);
 
     const totals = {
       teams: 0,
@@ -679,11 +761,13 @@
       totals.t_susp += row.t.suspects; totals.c_susp += row.c.suspects;
 
       const dash = (val) => (!row.hasEntry && val === 0) ? "-" : val;
+      const rowClass = future ? "locked-row" : (row.hasEntry ? "" : "pending-row");
+      const statusIcon = future ? "🔒" : (row.hasEntry ? "" : "⚠️");
 
       return `
-        <tr class="${row.hasEntry ? '' : 'pending-row'}" onclick="openEntryFor(${row.fac.id})" title="Click to add/edit ${row.fac.name}">
+        <tr class="${rowClass}" onclick="openEntryFor(${row.fac.id})" title="${future ? 'Future Date Locked' : 'Click to add/edit ' + row.fac.name}">
           <td>${row.fac.id}</td>
-          <td class="fac-name">${row.fac.name} ${row.hasEntry ? '' : '⚠️'}</td>
+          <td class="fac-name">${row.fac.name} ${statusIcon}</td>
           <td>${dash(row.t.teams)}</td>
           <td>${dash(row.t.houses_visited)}</td><td class="cum-col">${row.c.houses_visited}</td>
           <td>${dash(row.t.l_houses)}</td><td class="cum-col">${row.c.l_houses}</td>
@@ -747,20 +831,42 @@
     document.getElementById("viewEntry").style.display = tab === "entry" ? "block" : "none";
     document.getElementById("tabReportBtn").classList.toggle("active", tab === "report");
     document.getElementById("tabEntryBtn").classList.toggle("active", tab === "entry");
+
     if (tab === "entry") {
-      document.getElementById("entryDate").value = selectedDate;
+      applyDateValidationLimits();
+      // If user was viewing a future date in report, force entry date to TODAY_IST
+      document.getElementById("entryDate").value = isFutureDate(selectedDate) ? TODAY_IST : selectedDate;
       populateEntryForm();
     }
   }
 
   function openEntryFor(facId) {
+    if (isFutureDate(selectedDate)) {
+      showBanner(
+        `⛔ Advance Entry Allowed Nahi Hai: Aaj ${formatDisplayDate(TODAY_IST)} hai — aap ${formatDisplayDate(selectedDate)} ki entry ek din pehle nahi kar sakte!`,
+        "warn"
+      );
+      return;
+    }
     document.getElementById("entryDate").value = selectedDate;
     document.getElementById("entryFacility").value = String(facId);
     switchTab("entry");
   }
 
   function populateEntryForm() {
-    const d = document.getElementById("entryDate").value;
+    const entryInput = document.getElementById("entryDate");
+    let d = entryInput.value;
+
+    // Strict Future-Date Check on Date Change
+    if (isFutureDate(d)) {
+      showBanner(
+        `⛔ Future Date Blocked: Aaj ${formatDisplayDate(TODAY_IST)} hai. Aap agle din (${formatDisplayDate(d)}) ki entry ek din pehle nahi kar sakte!`,
+        "warn"
+      );
+      entryInput.value = TODAY_IST;
+      d = TODAY_IST;
+    }
+
     const facId = Number(document.getElementById("entryFacility").value);
     const rec = allRecords.find(r => r.report_date === d && r.facility_id === facId);
 
@@ -792,12 +898,27 @@
   }
 
   async function saveEntry(goNext) {
+    // Re-verify IST date before saving
+    await syncServerTodayIST();
+
     const report_date = document.getElementById("entryDate").value;
     const facility_id = Number(document.getElementById("entryFacility").value);
     const facObj = FACILITIES.find(f => f.id === facility_id);
 
     if (!report_date || !facObj) {
       alert("Please select valid Date and Facility.");
+      return;
+    }
+
+    // Hard Validation Guard against Future Date
+    if (isFutureDate(report_date)) {
+      showBanner(
+        `⛔ Advance Entry Blocked: Aaj ${formatDisplayDate(TODAY_IST)} hai — aap ${formatDisplayDate(report_date)} ki entry nahi kar sakte!`,
+        "warn"
+      );
+      alert(`Advance Entry Allowed Nahi Hai!\n\nAaj ki Date: ${formatDisplayDate(TODAY_IST)}\nChuni gayi Date: ${formatDisplayDate(report_date)}\n\nAgle din ki entry ek din pehle nahi kar sakte.`);
+      document.getElementById("entryDate").value = TODAY_IST;
+      populateEntryForm();
       return;
     }
 
@@ -915,11 +1036,12 @@
     })
     .subscribe();
 
-  // Initialize Dropdown & Load Data
-  window.addEventListener("DOMContentLoaded", () => {
+  // Initialize Dropdown, Date Limits & Load Data
+  window.addEventListener("DOMContentLoaded", async () => {
     const sel = document.getElementById("entryFacility");
     sel.innerHTML = FACILITIES.map(f => `<option value="${f.id}">${f.id}. ${f.name}</option>`).join("");
-    loadFromSupabase();
+    applyDateValidationLimits();
+    await loadFromSupabase();
   });
 </script>
 </body>
