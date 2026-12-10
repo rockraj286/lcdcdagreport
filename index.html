@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>LCDC Daily Reporting — Block Dag, District Jhalawar (Annexure-XV / Form MR3)</title>
   <!-- Tailwind CSS -->
@@ -1624,5 +1625,52 @@
       renderReportView();
     };
   </script>
+  const SUPABASE_URL = "https://kjiozbddtstkksezbokj.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_k3jdtcCK4KRdsueAQuYfdQ_K2-h7yB-";
+const db = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+// 1. Supabase se saara date-wise data fetch karna
+async function fetchReportsFromSupabase() {
+  const { data, error } = await db
+    .from("lcdc_daily_reports")
+    .select("*")
+    .order("report_date", { ascending: true })
+    .order("facility_id", { ascending: true });
+
+  if (error) {
+    alert("Data load error: " + error.message);
+    return [];
+  }
+  return data;
+}
+
+// 2. Nayi entry save ya purani date/facility ko update karna (Upsert)
+async function saveEntryToSupabase(entryObj) {
+  // entryObj mein report_date ('YYYY-MM-DD'), facility_id, facility_name aur 11 fields honge
+  const { error } = await db
+    .from("lcdc_daily_reports")
+    .upsert(
+      { ...entryObj, updated_at: new Date().toISOString() },
+      { onConflict: "report_date,facility_id" }
+    );
+
+  if (error) {
+    alert("Save error: " + error.message);
+    return false;
+  }
+  return true;
+}
+
+// 3. Live Auto-Refresh (jab bhi koi PHC entry kare, bina page refresh kiye report update ho)
+db.channel("lcdc-live")
+  .on(
+    "postgres_changes",
+    { event: "*", schema: "public", table: "lcdc_daily_reports" },
+    async () => {
+      await fetchReportsFromSupabase();
+      // Yahan apna table render function call karein
+    }
+  )
+  .subscribe();
 </body>
 </html>
