@@ -322,7 +322,7 @@
   <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
   <span id="todayTopBadge" class="status-pill">📅 Today (IST): --</span>
   <span id="dbStatus" class="status-pill" style="display:none;">Connecting to Supabase...</span>
-  <button class="btn btn-outline" style="padding:6px 10px;font-size:12px;" onclick="loadFromSupabase()">↻ Refresh</button>
+  <button id="refreshBtn" class="btn btn-outline" style="padding:6px 10px;font-size:12px;" onclick="manualRefresh()">↻ Refresh</button>
 </div>
 </div>
 
@@ -1043,6 +1043,89 @@
     applyDateValidationLimits();
     await loadFromSupabase();
   });
+  let isSyncing = false;
+
+  async function manualRefresh() {
+    await loadFromSupabase(true);
+  }
+
+  async function loadFromSupabase(isManual = false) {
+    if (isSyncing) return;
+    isSyncing = true;
+
+    const statusEl = document.getElementById("dbStatus");
+    const refreshBtn = document.getElementById("refreshBtn");
+
+    if (statusEl) {
+      statusEl.className = "status-pill";
+      statusEl.textContent = "⏳ Syncing...";
+    }
+    if (refreshBtn && isManual) {
+      refreshBtn.disabled = true;
+      refreshBtn.textContent = "⏳ Syncing...";
+    }
+
+    try {
+      await syncServerTodayIST();
+
+      const { data, error } = await db
+        .from("lcdc_daily_reports")
+        .select("*")
+        .order("report_date", { ascending: true })
+        .order("facility_id", { ascending: true });
+
+      if (error) {
+        if (statusEl) {
+          statusEl.className = "status-pill err";
+          statusEl.textContent = "🔴 Supabase Error";
+        }
+        showBanner(`Database Error: ${error.message}`, "warn");
+        return;
+      }
+
+      allRecords = data || [];
+
+      if (statusEl) {
+        statusEl.className = "status-pill ok";
+        statusEl.textContent = `🟢 Supabase Live (${allRecords.length} rows)`;
+      }
+
+      if (allRecords.length === 0) {
+        showBanner(
+          "Supabase table abhi khali hai. Kya aap 09.12.2026 aur 10.12.2026 ka purana Excel data upload karna chahte hain?",
+          "warn",
+          `<button class="btn btn-warn" onclick="seedInitialData()">⬆️ Upload Initial Data</button>`
+        );
+      } else if (isManual) {
+        showBanner(`✅ Data Refresh ho gaya! (Total ${allRecords.length} entries synced)`, "ok");
+      }
+
+      renderDateBar();
+      renderReportTable();
+
+      // Agar Entry Form khula hai toh uska data bhi refresh karein
+      const entryView = document.getElementById("viewEntry");
+      if (entryView && entryView.style.display !== "none") {
+        populateEntryForm();
+      }
+    } finally {
+      isSyncing = false;
+      if (refreshBtn) {
+        refreshBtn.disabled = false;
+        refreshBtn.textContent = isManual ? "✅ Updated" : "↻ Refresh";
+        if (isManual) {
+          setTimeout(() => {
+            refreshBtn.textContent = "↻ Refresh";
+          }, 1500);
+        }
+      }
+    }
+  }
+
+  // Har 15 second mein background mein silent auto-refresh
+  setInterval(() => {
+    loadFromSupabase(false);
+  }, 15000);
 </script>
 </body>
 </html>
