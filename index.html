@@ -1,0 +1,1628 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LCDC Daily Reporting — Block Dag, District Jhalawar (Annexure-XV / Form MR3)</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Font: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f4f7fb;
+      color: #0f172a;
+    }
+
+    /* Official Government Report Table Styling */
+    .mr3-table-wrapper {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border-radius: 0.75rem;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+    }
+
+    .mr3-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 11.5px;
+      line-height: 1.3;
+    }
+
+    .mr3-table th,
+    .mr3-table td {
+      border: 1px solid #cbd5e1;
+      padding: 6px 5px;
+      text-align: center;
+      vertical-align: middle;
+    }
+
+    .mr3-table thead th {
+      background-color: #0f4c81;
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    .mr3-table thead tr.sub-header th.col-today {
+      background-color: #1665a8;
+      color: #ffffff;
+      font-size: 10.5px;
+      min-width: 44px;
+    }
+
+    .mr3-table thead tr.sub-header th.col-cum {
+      background-color: #0b3963;
+      color: #e0f2fe;
+      font-size: 10.5px;
+      min-width: 48px;
+    }
+
+    .mr3-table tbody td.facility-cell {
+      text-align: left;
+      font-weight: 600;
+      color: #0f172a;
+      white-space: nowrap;
+      padding-left: 10px;
+      padding-right: 10px;
+    }
+
+    .mr3-table tbody td.cum-cell {
+      background-color: #f8fafc;
+      color: #0f4c81;
+      font-weight: 500;
+    }
+
+    .mr3-table tbody tr:hover {
+      background-color: #eff6ff;
+      cursor: pointer;
+    }
+
+    .mr3-table tbody tr:hover td.cum-cell {
+      background-color: #dbeafe;
+    }
+
+    .mr3-table tfoot tr td {
+      background-color: #e2e8f0;
+      font-weight: 800;
+      color: #0f172a;
+      border-top: 2px solid #475569;
+      border-bottom: 2px solid #475569;
+    }
+
+    /* Sticky First Two Columns on Horizontal Scroll */
+    .sticky-col-1 {
+      position: sticky;
+      left: 0;
+      z-index: 10;
+      background-color: inherit;
+    }
+    .sticky-col-2 {
+      position: sticky;
+      left: 34px;
+      z-index: 10;
+      background-color: inherit;
+      border-right: 2px solid #94a3b8 !important;
+    }
+    thead .sticky-col-1,
+    thead .sticky-col-2 {
+      z-index: 20;
+      background-color: #0f4c81 !important;
+    }
+    tbody tr .sticky-col-1,
+    tbody tr .sticky-col-2 {
+      background-color: #ffffff;
+    }
+    tbody tr:hover .sticky-col-1,
+    tbody tr:hover .sticky-col-2 {
+      background-color: #eff6ff;
+    }
+    tfoot tr .sticky-col-1,
+    tfoot tr .sticky-col-2 {
+      background-color: #e2e8f0 !important;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      height: 8px;
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #e2e8f0;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #94a3b8;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #64748b;
+    }
+
+    /* Print Styling for Official A4 Landscape Report */
+    @media print {
+      @page {
+        size: A4 landscape;
+        margin: 8mm;
+      }
+
+      body {
+        background: #ffffff !important;
+        color: #000000 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .no-print {
+        display: none !important;
+      }
+
+      .print-only {
+        display: block !important;
+      }
+
+      .mr3-table-wrapper {
+        overflow: visible !important;
+        border: none !important;
+        border-radius: 0 !important;
+      }
+
+      .mr3-table {
+        font-size: 9px !important;
+        width: 100% !important;
+      }
+
+      .mr3-table th,
+      .mr3-table td {
+        border: 1px solid #000000 !important;
+        padding: 3px 2px !important;
+        color: #000000 !important;
+      }
+
+      .mr3-table thead th {
+        background-color: #e2e8f0 !important;
+        color: #000000 !important;
+      }
+
+      .mr3-table thead tr.sub-header th.col-today,
+      .mr3-table thead tr.sub-header th.col-cum {
+        background-color: #f1f5f9 !important;
+        color: #000000 !important;
+        min-width: auto !important;
+      }
+
+      .mr3-table tbody td.cum-cell {
+        background-color: #f8fafc !important;
+        color: #000000 !important;
+      }
+
+      .mr3-table tfoot tr td {
+        background-color: #e2e8f0 !important;
+        color: #000000 !important;
+      }
+
+      .sticky-col-1,
+      .sticky-col-2 {
+        position: static !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Toast / Message Box Notification -->
+  <div id="toastBox" class="fixed bottom-5 right-5 z-50 hidden transform transition-all duration-300 no-print">
+    <div id="toastContent" class="flex items-center gap-3 px-4 py-3 rounded-xl shadow-lg text-white text-sm font-medium bg-slate-900">
+      <span id="toastIcon"></span>
+      <span id="toastText">Saved successfully</span>
+    </div>
+  </div>
+
+  <!-- Custom Modal for Confirmation & Add Date / Facility -->
+  <div id="customModal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4 no-print">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full p-6 border border-slate-200">
+      <h3 id="modalTitle" class="text-lg font-bold text-slate-900 mb-2">Modal Title</h3>
+      <p id="modalDesc" class="text-sm text-slate-600 mb-4">Modal description text.</p>
+      <div id="modalBody" class="mb-5"></div>
+      <div class="flex justify-end gap-2.5">
+        <button id="modalCancelBtn" type="button" class="px-4 py-2 rounded-xl border border-slate-300 text-slate-700 font-medium text-sm hover:bg-slate-100 transition">Cancel</button>
+        <button id="modalConfirmBtn" type="button" class="px-4 py-2 rounded-xl bg-[#0f4c81] text-white font-semibold text-sm hover:bg-[#0b3963] transition">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Top Official Header Bar -->
+  <header class="bg-[#0f4c81] text-white shadow-md border-b-4 border-teal-400 no-print">
+    <div class="max-w-[1600px] mx-auto px-4 sm:px-6 py-4 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+      <div class="flex items-start sm:items-center gap-3.5">
+        <div class="w-12 h-12 rounded-2xl bg-white/15 border border-white/25 flex items-center justify-center shrink-0">
+          <!-- Medical Cross / Shield SVG -->
+          <svg class="w-7 h-7 text-teal-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+          </svg>
+        </div>
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold tracking-wider uppercase bg-teal-400/20 text-teal-200 border border-teal-300/30">
+              ANNEXURE - XV | FORM MR3
+            </span>
+            <span class="text-xs text-sky-200 font-medium">National Leprosy Eradication Programme (NLEP)</span>
+          </div>
+          <h1 class="text-lg sm:text-xl font-extrabold tracking-tight mt-1">
+            LCDC DAILY REPORTING SOFTWARE — BLOCK DAG
+          </h1>
+          <p class="text-xs sm:text-sm text-sky-100">
+            District: <strong class="text-white">JHALAWAR</strong> &nbsp;|&nbsp; Block: <strong class="text-white">DAG</strong> &nbsp;|&nbsp; Leprosy Case Detection Campaign
+          </p>
+        </div>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <nav class="flex flex-wrap gap-2 bg-[#0b3963] p-1.5 rounded-2xl border border-white/10">
+        <button onclick="switchTab('report')" id="tabBtn-report" class="nav-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-2 bg-white text-[#0f4c81] shadow-sm">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg>
+          <span>1. Date-Wise Report (MR3)</span>
+        </button>
+        <button onclick="switchTab('entry')" id="tabBtn-entry" class="nav-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-2 text-sky-100 hover:bg-white/10">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" /></svg>
+          <span>2. Add / Edit Daily Entry</span>
+        </button>
+        <button onclick="switchTab('facility')" id="tabBtn-facility" class="nav-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-2 text-sky-100 hover:bg-white/10">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" /></svg>
+          <span>3. Facility Progress &amp; Backup</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="flex-1 max-w-[1600px] w-full mx-auto px-3 sm:px-6 py-5">
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 1: DATE-WISE REPORT (ANNEXURE-XV / FORM MR3)                     -->
+    <!-- ===================================================================== -->
+    <section id="view-report" class="space-y-5">
+      
+      <!-- Date Selector Strip & Action Buttons -->
+      <div class="bg-white rounded-2xl p-4 shadow-xs border border-slate-200 no-print">
+        <div class="flex flex-col xl:flex-row xl:items-center xl:justify-between gap-4">
+          
+          <!-- Date Pills -->
+          <div class="flex-1">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Select Reporting Date (Click Date to View Cumulative &amp; Daily Report):</span>
+              <button onclick="openAddDateModal()" class="text-xs font-bold text-[#0f4c81] hover:text-teal-700 bg-sky-50 hover:bg-sky-100 px-3 py-1.5 rounded-lg border border-sky-200 transition">
+                + Add New Date
+              </button>
+            </div>
+            <div id="reportDatePills" class="flex flex-wrap gap-2">
+              <!-- Populated dynamically via JS -->
+            </div>
+          </div>
+
+          <!-- Export & Print Toolbar -->
+          <div class="flex flex-wrap items-center gap-2 pt-2 xl:pt-0 border-t xl:border-t-0 border-slate-100">
+            <button onclick="switchTab('entry')" class="px-3.5 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold shadow-xs transition flex items-center gap-1.5">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" /></svg>
+              <span>Enter Data for <span id="btnEnterDateLabel">10.12.2026</span></span>
+            </button>
+            <button onclick="window.print()" class="px-3.5 py-2.5 rounded-xl bg-[#0f4c81] hover:bg-[#0b3963] text-white text-xs font-bold shadow-xs transition flex items-center gap-1.5">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" /></svg>
+              <span>Print / PDF (A4)</span>
+            </button>
+            <button onclick="exportCurrentDateCSV()" class="px-3.5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-xs transition flex items-center gap-1.5">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg>
+              <span>Excel / CSV (Date)</span>
+            </button>
+            <button onclick="exportAllDatesCSV()" class="px-3 py-2.5 rounded-xl bg-slate-700 hover:bg-slate-800 text-white text-xs font-semibold shadow-xs transition">
+              Export All Dates
+            </button>
+            <button onclick="copyWhatsAppSummary()" class="px-3 py-2.5 rounded-xl bg-green-50 hover:bg-green-100 text-green-800 border border-green-300 text-xs font-bold transition flex items-center gap-1.5">
+              <span>Copy WhatsApp Summary</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5 KPI Summary Cards -->
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4 no-print">
+        <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-xs">
+          <div class="text-xs font-semibold text-slate-500">Search Teams (Today)</div>
+          <div id="kpiTeams" class="text-2xl font-extrabold text-[#0f4c81] mt-1">0</div>
+          <div id="kpiReportingStatus" class="text-[11px] font-medium text-teal-700 mt-1">0/7 Facilities Reported</div>
+        </div>
+        <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-xs">
+          <div class="text-xs font-semibold text-slate-500">Houses Visited</div>
+          <div class="flex items-baseline gap-2 mt-1">
+            <span id="kpiHousesToday" class="text-2xl font-extrabold text-slate-900">0</span>
+            <span class="text-xs font-semibold text-slate-400">Today</span>
+          </div>
+          <div class="text-[11px] font-semibold text-[#0f4c81] mt-1">Cum. till date: <span id="kpiHousesCum">0</span></div>
+        </div>
+        <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-xs">
+          <div class="text-xs font-semibold text-slate-500">Total Persons Examined</div>
+          <div class="flex items-baseline gap-2 mt-1">
+            <span id="kpiPersonsToday" class="text-2xl font-extrabold text-teal-700">0</span>
+            <span class="text-xs font-semibold text-slate-400">Today</span>
+          </div>
+          <div class="text-[11px] font-semibold text-[#0f4c81] mt-1">Cum. till date: <span id="kpiPersonsCum">0</span></div>
+        </div>
+        <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-xs">
+          <div class="text-xs font-semibold text-slate-500">'X' Houses Left</div>
+          <div class="flex items-baseline gap-2 mt-1">
+            <span id="kpiXLeftToday" class="text-2xl font-extrabold text-amber-600">0</span>
+            <span class="text-xs font-semibold text-slate-400">Today</span>
+          </div>
+          <div class="text-[11px] font-semibold text-[#0f4c81] mt-1">Cum. till date: <span id="kpiXLeftCum">0</span></div>
+        </div>
+        <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-xs col-span-2 sm:col-span-1">
+          <div class="text-xs font-semibold text-slate-500">Suspects Identified</div>
+          <div class="flex items-baseline gap-2 mt-1">
+            <span id="kpiSuspectsToday" class="text-2xl font-extrabold text-rose-600">0</span>
+            <span class="text-xs font-semibold text-slate-400">Today</span>
+          </div>
+          <div class="text-[11px] font-semibold text-[#0f4c81] mt-1">Cum. till date: <span id="kpiSuspectsCum">0</span></div>
+        </div>
+      </div>
+
+      <!-- Official Report Sheet Card (Visible on Screen & Print) -->
+      <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-xs border border-slate-200">
+        <!-- Official Form MR3 Title Block -->
+        <div class="text-center border-b-2 border-slate-800 pb-3 mb-3">
+          <div class="text-sm sm:text-base font-extrabold uppercase tracking-wide text-slate-900">
+            ANNEXURE - XV
+          </div>
+          <div class="text-xs sm:text-sm font-bold uppercase text-slate-800 mt-0.5">
+            DAILY DISTRICT REPORTING FORMAT (FORM MR3) — LEPROSY CASE DETECTION CAMPAIGN (LCDC)
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-2 mt-2 text-xs sm:text-sm font-bold text-slate-900 px-2">
+            <span>Name of District: <span class="underline decoration-slate-400 underline-offset-4">JHALAWAR</span></span>
+            <span>Name of Block: <span class="underline decoration-slate-400 underline-offset-4">DAG</span></span>
+            <span>Date: <span id="reportHeaderDate" class="px-2 py-0.5 rounded bg-sky-100 text-[#0f4c81] print:bg-transparent print:text-black">10.12.2026</span></span>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between text-xs text-slate-500 mb-2 no-print">
+          <span>Tip: Click any facility row below to add or edit that facility's entry for <strong id="tipDateLabel">10.12.2026</strong>.</span>
+          <span class="hidden sm:inline">Scroll horizontally on smaller screens &rarr;</span>
+        </div>
+
+        <!-- 25-Column Official MR3 Table -->
+        <div class="mr3-table-wrapper">
+          <table class="mr3-table" id="mr3ReportTable">
+            <thead>
+              <tr>
+                <th rowspan="2" class="sticky-col-1 min-w-[34px]">S. No</th>
+                <th rowspan="2" class="sticky-col-2 min-w-[145px]">Name of SDH/CHC/PHC</th>
+                <th rowspan="2" class="min-w-[54px]">Total no. of search teams</th>
+                <th colspan="2">Total houses visited by teams</th>
+                <th colspan="2">No. of L houses</th>
+                <th colspan="2">No. of X houses</th>
+                <th colspan="2">No. of persons examined in 'L' houses by teams</th>
+                <th colspan="2">No. of 'X' houses converted to 'L' by teams</th>
+                <th colspan="2">No. of persons examined in 'X' houses by teams</th>
+                <th colspan="2">No. of 'X' houses left at the end of the day</th>
+                <th colspan="2">No. of 'L' houses checked by supervisor</th>
+                <th colspan="2">No. of unexamined persons examined in 'L' houses by supervisor</th>
+                <th colspan="2">Total persons examined (1+2+3)</th>
+                <th colspan="2">Suspects identified</th>
+              </tr>
+              <tr class="sub-header">
+                <th class="col-today">Today</th>
+                <th class="col-cum">Cum. till date</th>
+                <th class="col-today">Today</th>
+                <th class="col-cum">Cum. till date</th>
+                <th class="col-today">Today</th>
+                <th class="col-cum">Cum. till date</th>
+                <th class="col-today">Today (1)</th>
+                <th class="col-cum">Cum. till date</th>
+                <th class="col-today">Today</th>
+                <th class="col-cum">Cum. till date</th>
+                <th class="col-today">Today (2)</th>
+                <th class="col-cum">Cum. till date</th>
+                <th class="col-today">Today</th>
+                <th class="col-cum">Cum. till date</th>
+                <th class="col-today">Today</th>
+                <th class="col-cum">Cum. till date</th>
+                <th class="col-today">Today (3)</th>
+                <th class="col-cum">Cum. till date</th>
+                <th class="col-today">Today</th>
+                <th class="col-cum">Cum. till date</th>
+                <th class="col-today">Today</th>
+                <th class="col-cum">Cum. till date</th>
+              </tr>
+            </thead>
+            <tbody id="mr3TableBody">
+              <!-- Populated dynamically via JS -->
+            </tbody>
+            <tfoot id="mr3TableFoot">
+              <!-- Populated dynamically via JS -->
+            </tfoot>
+          </table>
+        </div>
+
+        <!-- Print-only Official Signature Footer -->
+        <div class="hidden print-only mt-10 pt-6 px-6">
+          <div class="flex justify-between items-end text-xs font-bold text-black">
+            <div class="text-center">
+              <div class="border-t border-black w-48 pt-1">Data Entry Operator / Block Supervisor</div>
+              <div class="font-normal">Block Dag, Dist. Jhalawar</div>
+            </div>
+            <div class="text-center">
+              <div class="border-t border-black w-52 pt-1">Block Nodal Officer (LCDC)</div>
+              <div class="font-normal">Block Dag, Dist. Jhalawar</div>
+            </div>
+            <div class="text-center">
+              <div class="border-t border-black w-56 pt-1">Block Chief Medical Officer (BCMO)</div>
+              <div class="font-normal">Block Dag, Dist. Jhalawar</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 2: ADD / EDIT DAILY ENTRY (USER INPUT FORM)                      -->
+    <!-- ===================================================================== -->
+    <section id="view-entry" class="hidden space-y-5 no-print">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        
+        <!-- Left Sidebar: Date & Facility Status Selector -->
+        <div class="lg:col-span-4 space-y-4">
+          <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-xs">
+            <div class="flex items-center justify-between mb-3">
+              <h2 class="text-base font-bold text-slate-900">1. Select Reporting Date</h2>
+              <button onclick="openAddDateModal()" class="text-xs font-bold text-[#0f4c81] hover:underline">+ Add Date</button>
+            </div>
+            <select id="entryDateSelect" onchange="onEntryDateChange(this.value)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-50 font-bold text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-[#0f4c81]">
+              <!-- Populated via JS -->
+            </select>
+
+            <div class="mt-5">
+              <div class="flex items-center justify-between mb-2">
+                <h3 class="text-sm font-bold text-slate-800">2. Select SDH / CHC / PHC</h3>
+                <span id="entryCompletionBadge" class="text-xs font-bold px-2 py-0.5 rounded-full bg-sky-100 text-[#0f4c81]">6/7 Entered</span>
+              </div>
+              <p class="text-xs text-slate-500 mb-3">Click any facility below to enter or update its daily figures:</p>
+              <div id="entryFacilityList" class="space-y-2">
+                <!-- Facility cards populated via JS -->
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Main Form: 11 Input Fields + Live Preview -->
+        <div class="lg:col-span-8">
+          <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-xs">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pb-4 border-b border-slate-200">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-teal-700">Daily Facility Data Entry</span>
+                <h2 class="text-xl font-extrabold text-slate-900 mt-0.5">
+                  <span id="formFacilityName">SDH Dag</span> &mdash; <span id="formDateDisplay" class="text-[#0f4c81]">10.12.2026</span>
+                </h2>
+              </div>
+              <span id="formStatusPill" class="self-start sm:self-center px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800">
+                Pending Entry
+              </span>
+            </div>
+
+            <!-- Non-blocking Validation Warning Banner -->
+            <div id="validationWarning" class="hidden mt-4 p-3.5 rounded-xl bg-amber-50 border border-amber-300 text-amber-900 text-xs flex items-start gap-2.5">
+              <svg class="w-5 h-5 text-amber-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" /></svg>
+              <div>
+                <div class="font-bold">Data Consistency Check:</div>
+                <div id="validationWarningText">L Houses + X Houses should usually equal Total Houses Visited. You can still save if intentional.</div>
+              </div>
+            </div>
+
+            <form id="dailyEntryForm" onsubmit="saveDailyEntry(event, false)" class="mt-5 space-y-5">
+              
+              <!-- Group A: Team & House Coverage -->
+              <div>
+                <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3 flex items-center gap-2">
+                  <span class="w-2 h-2 rounded-full bg-[#0f4c81]"></span>
+                  Section A: Team Deployment &amp; House Visit Details (Today)
+                </h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+                  <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">1. Total Search Teams</label>
+                    <input type="number" min="0" step="1" id="inp_teams" oninput="updateLiveFormPreview()" placeholder="0" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 focus:border-[#0f4c81] focus:ring-2 focus:ring-sky-200 font-bold text-slate-900 text-sm" required />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">2. Total Houses Visited</label>
+                    <input type="number" min="0" step="1" id="inp_housesVisited" oninput="updateLiveFormPreview()" placeholder="0" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 focus:border-[#0f4c81] focus:ring-2 focus:ring-sky-200 font-bold text-slate-900 text-sm" required />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">3. No. of 'L' Houses</label>
+                    <input type="number" min="0" step="1" id="inp_lHouses" oninput="updateLiveFormPreview()" placeholder="0" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 focus:border-[#0f4c81] focus:ring-2 focus:ring-sky-200 font-bold text-slate-900 text-sm" required />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">4. No. of 'X' Houses</label>
+                    <input type="number" min="0" step="1" id="inp_xHouses" oninput="updateLiveFormPreview()" placeholder="0" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 focus:border-[#0f4c81] focus:ring-2 focus:ring-sky-200 font-bold text-slate-900 text-sm" required />
+                  </div>
+                </div>
+              </div>
+
+              <!-- Group B: Team Examination & 'X' House Conversion -->
+              <div>
+                <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3 flex items-center gap-2">
+                  <span class="w-2 h-2 rounded-full bg-teal-600"></span>
+                  Section B: Team Examination &amp; 'X' House Conversion (Today)
+                </h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+                  <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">5. Persons Examined in 'L' (1)</label>
+                    <input type="number" min="0" step="1" id="inp_lPersons" oninput="updateLiveFormPreview()" placeholder="0" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 focus:border-teal-600 focus:ring-2 focus:ring-teal-200 font-bold text-slate-900 text-sm" required />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">6. 'X' Converted to 'L'</label>
+                    <input type="number" min="0" step="1" id="inp_xConverted" oninput="updateLiveFormPreview()" placeholder="0" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 focus:border-teal-600 focus:ring-2 focus:ring-teal-200 font-bold text-slate-900 text-sm" required />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">7. Persons Examined in 'X' (2)</label>
+                    <input type="number" min="0" step="1" id="inp_xPersons" oninput="updateLiveFormPreview()" placeholder="0" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 focus:border-teal-600 focus:ring-2 focus:ring-teal-200 font-bold text-slate-900 text-sm" required />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">8. 'X' Houses Left End of Day</label>
+                    <input type="number" min="0" step="1" id="inp_xLeft" oninput="updateLiveFormPreview()" placeholder="0" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 focus:border-teal-600 focus:ring-2 focus:ring-teal-200 font-bold text-slate-900 text-sm" required />
+                  </div>
+                </div>
+              </div>
+
+              <!-- Group C: Supervisor Verification & Suspects -->
+              <div>
+                <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3 flex items-center gap-2">
+                  <span class="w-2 h-2 rounded-full bg-rose-600"></span>
+                  Section C: Supervisor Verification &amp; Suspects Identified (Today)
+                </h3>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+                  <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">9. 'L' Houses Checked by Supervisor</label>
+                    <input type="number" min="0" step="1" id="inp_supLHouses" oninput="updateLiveFormPreview()" placeholder="0" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 focus:border-[#0f4c81] focus:ring-2 focus:ring-sky-200 font-bold text-slate-900 text-sm" required />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">10. Unexamined Persons Examined by Sup. (3)</label>
+                    <input type="number" min="0" step="1" id="inp_supUnexamPersons" oninput="updateLiveFormPreview()" placeholder="0" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 focus:border-[#0f4c81] focus:ring-2 focus:ring-sky-200 font-bold text-slate-900 text-sm" required />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-semibold text-rose-700 mb-1">11. Suspects Identified Today</label>
+                    <input type="number" min="0" step="1" id="inp_suspects" oninput="updateLiveFormPreview()" placeholder="0" class="w-full px-3 py-2.5 rounded-xl border border-rose-300 bg-rose-50/40 focus:border-rose-600 focus:ring-2 focus:ring-rose-200 font-extrabold text-rose-900 text-sm" required />
+                  </div>
+                </div>
+              </div>
+
+              <!-- Live Auto-Calculation Box -->
+              <div class="rounded-2xl bg-gradient-to-r from-[#0f4c81] to-[#1665a8] text-white p-4 shadow-xs">
+                <div class="text-xs font-bold uppercase tracking-wider text-sky-200 mb-2">
+                  Auto-Calculated Totals &amp; Updated Cumulative Preview (Till <span id="prevDateLabel">10.12.2026</span>)
+                </div>
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                  <div class="bg-white/10 rounded-xl p-2.5">
+                    <div class="text-[11px] text-sky-100">Total Persons Examined Today (1+2+3)</div>
+                    <div id="prevTotalPersonsToday" class="text-xl font-extrabold text-teal-300 mt-0.5">0</div>
+                  </div>
+                  <div class="bg-white/10 rounded-xl p-2.5">
+                    <div class="text-[11px] text-sky-100">Cum. Houses Visited</div>
+                    <div id="prevCumHouses" class="text-xl font-extrabold text-white mt-0.5">0</div>
+                  </div>
+                  <div class="bg-white/10 rounded-xl p-2.5">
+                    <div class="text-[11px] text-sky-100">Cum. Persons Examined</div>
+                    <div id="prevCumPersons" class="text-xl font-extrabold text-white mt-0.5">0</div>
+                  </div>
+                  <div class="bg-white/10 rounded-xl p-2.5">
+                    <div class="text-[11px] text-sky-100">Cum. Suspects Identified</div>
+                    <div id="prevCumSuspects" class="text-xl font-extrabold text-amber-300 mt-0.5">0</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Form Action Buttons -->
+              <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+                <button type="button" onclick="clearCurrentFacilityEntry()" class="px-4 py-2.5 rounded-xl border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold transition">
+                  Clear / Delete Entry
+                </button>
+                <div class="flex flex-wrap gap-2.5">
+                  <button type="submit" class="px-5 py-2.5 rounded-xl bg-[#0f4c81] hover:bg-[#0b3963] text-white text-xs sm:text-sm font-bold shadow-sm transition">
+                    Save Entry
+                  </button>
+                  <button type="button" onclick="saveDailyEntry(event, true)" class="px-5 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs sm:text-sm font-bold shadow-sm transition flex items-center gap-1.5">
+                    <span>Save &amp; Next Facility</span>
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" /></svg>
+                  </button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 3: FACILITY-WISE PROGRESS & DATA BACKUP                          -->
+    <!-- ===================================================================== -->
+    <section id="view-facility" class="hidden space-y-5 no-print">
+      
+      <!-- Facility Selector & Data Management -->
+      <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-xs flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <div class="flex flex-col sm:flex-row sm:items-center gap-3">
+          <label for="facilityProgressSelect" class="text-sm font-bold text-slate-800">Select Health Facility:</label>
+          <select id="facilityProgressSelect" onchange="renderFacilityProgressTable()" class="px-4 py-2.5 rounded-xl border border-slate-300 bg-slate-50 font-bold text-[#0f4c81] text-sm focus:outline-none focus:ring-2 focus:ring-[#0f4c81]">
+            <!-- Populated via JS -->
+          </select>
+          <button onclick="openAddFacilityModal()" class="px-3.5 py-2.5 rounded-xl bg-sky-50 hover:bg-sky-100 text-[#0f4c81] border border-sky-200 text-xs font-bold transition">
+            + Add New Facility
+          </button>
+        </div>
+
+        <!-- Backup / Restore / Reset -->
+        <div class="flex flex-wrap items-center gap-2">
+          <button onclick="downloadJSONBackup()" class="px-3.5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold transition">
+            Download JSON Backup
+          </button>
+          <label class="px-3.5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 text-xs font-bold cursor-pointer transition">
+            <span>Restore JSON</span>
+            <input type="file" id="restoreJsonInput" accept=".json" onchange="restoreJSONBackup(event)" class="hidden" />
+          </label>
+          <button onclick="confirmResetToExcelData()" class="px-3.5 py-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold transition">
+            Reset to Original Excel Data
+          </button>
+        </div>
+      </div>
+
+      <!-- Facility Date-by-Date Table -->
+      <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-xs">
+        <div class="mb-3">
+          <h2 id="facilityProgressHeading" class="text-base sm:text-lg font-extrabold text-slate-900">Date-Wise Campaign Progress — SDH Dag</h2>
+          <p class="text-xs text-slate-500">Shows daily reported figures and running cumulative totals across all campaign dates.</p>
+        </div>
+
+        <div class="mr3-table-wrapper">
+          <table class="mr3-table">
+            <thead>
+              <tr>
+                <th rowspan="2" class="sticky-col-1 min-w-[34px]">S. No</th>
+                <th rowspan="2" class="sticky-col-2 min-w-[105px]">Date</th>
+                <th rowspan="2">Status</th>
+                <th rowspan="2">Search Teams</th>
+                <th colspan="2">Houses Visited</th>
+                <th colspan="2">'L' Houses</th>
+                <th colspan="2">'X' Houses</th>
+                <th colspan="2">Persons in 'L' (1)</th>
+                <th colspan="2">'X' Conv. to 'L'</th>
+                <th colspan="2">Persons in 'X' (2)</th>
+                <th colspan="2">'X' Left</th>
+                <th colspan="2">Sup. 'L' Checked</th>
+                <th colspan="2">Sup. Unexam. (3)</th>
+                <th colspan="2">Total Examined (1+2+3)</th>
+                <th colspan="2">Suspects Identified</th>
+              </tr>
+              <tr class="sub-header">
+                <th class="col-today">Today</th><th class="col-cum">Cum.</th>
+                <th class="col-today">Today</th><th class="col-cum">Cum.</th>
+                <th class="col-today">Today</th><th class="col-cum">Cum.</th>
+                <th class="col-today">Today</th><th class="col-cum">Cum.</th>
+                <th class="col-today">Today</th><th class="col-cum">Cum.</th>
+                <th class="col-today">Today</th><th class="col-cum">Cum.</th>
+                <th class="col-today">Today</th><th class="col-cum">Cum.</th>
+                <th class="col-today">Today</th><th class="col-cum">Cum.</th>
+                <th class="col-today">Today</th><th class="col-cum">Cum.</th>
+                <th class="col-today">Today</th><th class="col-cum">Cum.</th>
+                <th class="col-today">Today</th><th class="col-cum">Cum.</th>
+              </tr>
+            </thead>
+            <tbody id="facilityProgressBody">
+              <!-- Populated via JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Subtle Footer -->
+  <footer class="bg-white border-t border-slate-200 py-3 px-6 text-center text-xs text-slate-500 no-print">
+    LCDC Daily Reporting System (Form MR3 / Annexure-XV) &bull; Block Dag, District Jhalawar &bull; All changes saved automatically in browser storage.
+  </footer>
+
+  <!-- ======================================================================= -->
+  <!-- JAVASCRIPT APPLICATION LOGIC                                            -->
+  <!-- ======================================================================= -->
+  <script>
+    const STORAGE_KEY = 'lcdc_dag_jhalawar_mr3_v1';
+
+    // Default initial dataset strictly matching the official Excel workbook
+    function getDefaultAppState() {
+      return {
+        district: 'JHALAWAR',
+        block: 'DAG',
+        facilities: [
+          'SDH Dag',
+          'CHC Chaumahla',
+          'PHC Dudhaliya',
+          'PHC Kachhnara',
+          'PHC Gangdhar',
+          'PHC Kundla',
+          'PHC Unhel Nageshwar'
+        ],
+        dates: [
+          '09.12.2026',
+          '10.12.2026',
+          '11.12.2026',
+          '12.12.2026',
+          '13.12.2026',
+          '14.12.2026',
+          '15.12.2026',
+          '16.12.2026',
+          '17.12.2026'
+        ],
+        records: {
+          '09.12.2026': {
+            'SDH Dag': { teams: 42, housesVisited: 840, lHouses: 840, xHouses: 4, lPersons: 3344, xConverted: 0, xPersons: 0, xLeft: 4, supLHouses: 55, supUnexamPersons: 0, suspects: 1 },
+            'CHC Chaumahla': { teams: 24, housesVisited: 480, lHouses: 480, xHouses: 3, lPersons: 1908, xConverted: 0, xPersons: 0, xLeft: 3, supLHouses: 30, supUnexamPersons: 0, suspects: 1 },
+            'PHC Dudhaliya': { teams: 25, housesVisited: 500, lHouses: 500, xHouses: 3, lPersons: 1988, xConverted: 0, xPersons: 0, xLeft: 3, supLHouses: 30, supUnexamPersons: 0, suspects: 1 },
+            'PHC Kachhnara': { teams: 18, housesVisited: 360, lHouses: 360, xHouses: 2, lPersons: 1432, xConverted: 0, xPersons: 0, xLeft: 2, supLHouses: 20, supUnexamPersons: 0, suspects: 0 },
+            'PHC Gangdhar': { teams: 17, housesVisited: 340, lHouses: 340, xHouses: 2, lPersons: 1352, xConverted: 0, xPersons: 0, xLeft: 2, supLHouses: 20, supUnexamPersons: 0, suspects: 1 },
+            'PHC Kundla': { teams: 15, housesVisited: 300, lHouses: 300, xHouses: 0, lPersons: 1200, xConverted: 0, xPersons: 0, xLeft: 0, supLHouses: 15, supUnexamPersons: 0, suspects: 0 },
+            'PHC Unhel Nageshwar': { teams: 22, housesVisited: 440, lHouses: 440, xHouses: 1, lPersons: 1756, xConverted: 0, xPersons: 0, xLeft: 1, supLHouses: 25, supUnexamPersons: 0, suspects: 1 }
+          },
+          '10.12.2026': {
+            'CHC Chaumahla': { teams: 28, housesVisited: 560, lHouses: 560, xHouses: 0, lPersons: 3060, xConverted: 0, xPersons: 0, xLeft: 0, supLHouses: 53, supUnexamPersons: 0, suspects: 0 },
+            'PHC Dudhaliya': { teams: 32, housesVisited: 580, lHouses: 580, xHouses: 0, lPersons: 2541, xConverted: 1, xPersons: 3, xLeft: 0, supLHouses: 145, supUnexamPersons: 0, suspects: 0 },
+            'PHC Kachhnara': { teams: 18, housesVisited: 360, lHouses: 360, xHouses: 0, lPersons: 360, xConverted: 0, xPersons: 0, xLeft: 0, supLHouses: 20, supUnexamPersons: 0, suspects: 1 },
+            'PHC Gangdhar': { teams: 17, housesVisited: 340, lHouses: 340, xHouses: 0, lPersons: 340, xConverted: 0, xPersons: 0, xLeft: 0, supLHouses: 20, supUnexamPersons: 0, suspects: 1 },
+            'PHC Kundla': { teams: 16, housesVisited: 320, lHouses: 320, xHouses: 0, lPersons: 1732, xConverted: 0, xPersons: 0, xLeft: 0, supLHouses: 27, supUnexamPersons: 0, suspects: 0 },
+            'PHC Unhel Nageshwar': { teams: 22, housesVisited: 400, lHouses: 400, xHouses: 0, lPersons: 1662, xConverted: 0, xPersons: 0, xLeft: 0, supLHouses: 28, supUnexamPersons: 0, suspects: 0 }
+          }
+        }
+      };
+    }
+
+    let appState = loadAppState();
+    // Default selected date to 10.12.2026 (latest active reporting date)
+    let selectedReportDate = appState.dates.includes('10.12.2026') ? '10.12.2026' : appState.dates[0];
+    let selectedEntryDate = selectedReportDate;
+    let selectedEntryFacility = 'SDH Dag'; // Pending on 10.12.2026 for quick input!
+
+    function loadAppState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.facilities) && Array.isArray(parsed.dates) && parsed.records) {
+            return parsed;
+          }
+        }
+      } catch (e) {
+        console.error('Error loading saved data:', e);
+      }
+      return getDefaultAppState();
+    }
+
+    function saveAppState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {
+        showToast('Warning: Unable to save to localStorage.', 'error');
+      }
+    }
+
+    // Parse DD.MM.YYYY into comparable numeric timestamp for chronological sorting
+    function parseDateToTimestamp(dateStr) {
+      const parts = dateStr.split('.');
+      if (parts.length !== 3) return 0;
+      const d = parseInt(parts[0], 10);
+      const m = parseInt(parts[1], 10) - 1;
+      const y = parseInt(parts[2], 10);
+      return new Date(y, m, d).getTime();
+    }
+
+    function getSortedDates() {
+      return [...appState.dates].sort((a, b) => parseDateToTimestamp(a) - parseDateToTimestamp(b));
+    }
+
+    // Show non-blocking notification toast
+    let toastTimer = null;
+    function showToast(message, type = 'success') {
+      const box = document.getElementById('toastBox');
+      const content = document.getElementById('toastContent');
+      const text = document.getElementById('toastText');
+      const icon = document.getElementById('toastIcon');
+
+      text.textContent = message;
+      if (type === 'error') {
+        content.className = 'flex items-center gap-3 px-4 py-3 rounded-xl shadow-lg text-white text-sm font-medium bg-rose-700';
+        icon.innerHTML = '&#9888;';
+      } else {
+        content.className = 'flex items-center gap-3 px-4 py-3 rounded-xl shadow-lg text-white text-sm font-medium bg-slate-900';
+        icon.innerHTML = '&#10003;';
+      }
+
+      box.classList.remove('hidden');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        box.classList.add('hidden');
+      }, 3200);
+    }
+
+    // Tab Switching Logic
+    function switchTab(tabName) {
+      ['report', 'entry', 'facility'].forEach(t => {
+        document.getElementById('view-' + t).classList.add('hidden');
+        const btn = document.getElementById('tabBtn-' + t);
+        btn.className = 'nav-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-2 text-sky-100 hover:bg-white/10';
+      });
+
+      document.getElementById('view-' + tabName).classList.remove('hidden');
+      const activeBtn = document.getElementById('tabBtn-' + tabName);
+      activeBtn.className = 'nav-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-2 bg-white text-[#0f4c81] shadow-sm';
+
+      if (tabName === 'report') {
+        renderReportView();
+      } else if (tabName === 'entry') {
+        selectedEntryDate = selectedReportDate;
+        renderEntryView();
+      } else if (tabName === 'facility') {
+        renderFacilityView();
+      }
+    }
+
+    // Core Calculation Engine: Get Today & Cumulative metrics for a facility on targetDate
+    function getFacilityMetricsForDate(facility, targetDate) {
+      const sortedDates = getSortedDates();
+      const targetTime = parseDateToTimestamp(targetDate);
+
+      const dateRecords = appState.records[targetDate] || {};
+      const todayRec = dateRecords[facility] || null;
+
+      const today = {
+        hasEntry: !!todayRec,
+        teams: todayRec ? Number(todayRec.teams || 0) : 0,
+        housesVisited: todayRec ? Number(todayRec.housesVisited || 0) : 0,
+        lHouses: todayRec ? Number(todayRec.lHouses || 0) : 0,
+        xHouses: todayRec ? Number(todayRec.xHouses || 0) : 0,
+        lPersons: todayRec ? Number(todayRec.lPersons || 0) : 0,
+        xConverted: todayRec ? Number(todayRec.xConverted || 0) : 0,
+        xPersons: todayRec ? Number(todayRec.xPersons || 0) : 0,
+        xLeft: todayRec ? Number(todayRec.xLeft || 0) : 0,
+        supLHouses: todayRec ? Number(todayRec.supLHouses || 0) : 0,
+        supUnexamPersons: todayRec ? Number(todayRec.supUnexamPersons || 0) : 0,
+        suspects: todayRec ? Number(todayRec.suspects || 0) : 0
+      };
+      today.totalPersons = today.lPersons + today.xPersons + today.supUnexamPersons;
+
+      const cum = {
+        housesVisited: 0,
+        lHouses: 0,
+        xHouses: 0,
+        lPersons: 0,
+        xConverted: 0,
+        xPersons: 0,
+        xLeft: 0,
+        supLHouses: 0,
+        supUnexamPersons: 0,
+        totalPersons: 0,
+        suspects: 0
+      };
+
+      for (const d of sortedDates) {
+        if (parseDateToTimestamp(d) <= targetTime) {
+          const rec = (appState.records[d] || {})[facility];
+          if (rec) {
+            cum.housesVisited += Number(rec.housesVisited || 0);
+            cum.lHouses += Number(rec.lHouses || 0);
+            cum.xHouses += Number(rec.xHouses || 0);
+            cum.lPersons += Number(rec.lPersons || 0);
+            cum.xConverted += Number(rec.xConverted || 0);
+            cum.xPersons += Number(rec.xPersons || 0);
+            cum.xLeft += Number(rec.xLeft || 0);
+            cum.supLHouses += Number(rec.supLHouses || 0);
+            cum.supUnexamPersons += Number(rec.supUnexamPersons || 0);
+            cum.suspects += Number(rec.suspects || 0);
+          }
+        }
+      }
+      cum.totalPersons = cum.lPersons + cum.xPersons + cum.supUnexamPersons;
+
+      return { today, cum };
+    }
+
+    // =========================================================================
+    // VIEW 1 RENDERING: DATE-WISE REPORT (FORM MR3)
+    // =========================================================================
+    function renderReportView() {
+      const sortedDates = getSortedDates();
+      if (!sortedDates.includes(selectedReportDate) && sortedDates.length > 0) {
+        selectedReportDate = sortedDates[0];
+      }
+
+      // Render Date Pills
+      const pillsContainer = document.getElementById('reportDatePills');
+      pillsContainer.innerHTML = '';
+
+      sortedDates.forEach(dateStr => {
+        const dayMap = appState.records[dateStr] || {};
+        const enteredCount = appState.facilities.filter(f => !!dayMap[f]).length;
+        const totalFac = appState.facilities.length;
+        const isActive = dateStr === selectedReportDate;
+
+        let badgeClass = 'bg-slate-200 text-slate-700';
+        if (enteredCount === totalFac && totalFac > 0) {
+          badgeClass = isActive ? 'bg-teal-400 text-slate-950' : 'bg-emerald-100 text-emerald-800';
+        } else if (enteredCount > 0) {
+          badgeClass = isActive ? 'bg-amber-300 text-slate-950' : 'bg-amber-100 text-amber-800';
+        }
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.onclick = () => {
+          selectedReportDate = dateStr;
+          selectedEntryDate = dateStr;
+          renderReportView();
+        };
+        btn.className = isActive
+          ? 'px-3.5 py-2 rounded-xl bg-[#0f4c81] text-white font-bold text-xs shadow-sm flex items-center gap-2 ring-2 ring-sky-300 transition'
+          : 'px-3.5 py-2 rounded-xl bg-slate-50 hover:bg-sky-50 text-slate-800 border border-slate-200 font-semibold text-xs flex items-center gap-2 transition';
+
+        btn.innerHTML = `
+          <span>${dateStr}</span>
+          <span class="px-1.5 py-0.5 rounded-md text-[10px] font-extrabold ${badgeClass}">${enteredCount}/${totalFac}</span>
+        `;
+        pillsContainer.appendChild(btn);
+      });
+
+      // Update Labels
+      document.getElementById('reportHeaderDate').textContent = selectedReportDate;
+      document.getElementById('tipDateLabel').textContent = selectedReportDate;
+      document.getElementById('btnEnterDateLabel').textContent = selectedReportDate;
+
+      // Render Table Rows & Totals
+      const tbody = document.getElementById('mr3TableBody');
+      const tfoot = document.getElementById('mr3TableFoot');
+      tbody.innerHTML = '';
+
+      const blockTotal = {
+        reportedCount: 0,
+        teams: 0,
+        today_housesVisited: 0, cum_housesVisited: 0,
+        today_lHouses: 0, cum_lHouses: 0,
+        today_xHouses: 0, cum_xHouses: 0,
+        today_lPersons: 0, cum_lPersons: 0,
+        today_xConverted: 0, cum_xConverted: 0,
+        today_xPersons: 0, cum_xPersons: 0,
+        today_xLeft: 0, cum_xLeft: 0,
+        today_supLHouses: 0, cum_supLHouses: 0,
+        today_supUnexamPersons: 0, cum_supUnexamPersons: 0,
+        today_totalPersons: 0, cum_totalPersons: 0,
+        today_suspects: 0, cum_suspects: 0
+      };
+
+      appState.facilities.forEach((facility, idx) => {
+        const { today, cum } = getFacilityMetricsForDate(facility, selectedReportDate);
+        if (today.hasEntry) blockTotal.reportedCount++;
+
+        blockTotal.teams += today.teams;
+        blockTotal.today_housesVisited += today.housesVisited;
+        blockTotal.cum_housesVisited += cum.housesVisited;
+        blockTotal.today_lHouses += today.lHouses;
+        blockTotal.cum_lHouses += cum.lHouses;
+        blockTotal.today_xHouses += today.xHouses;
+        blockTotal.cum_xHouses += cum.xHouses;
+        blockTotal.today_lPersons += today.lPersons;
+        blockTotal.cum_lPersons += cum.lPersons;
+        blockTotal.today_xConverted += today.xConverted;
+        blockTotal.cum_xConverted += cum.xConverted;
+        blockTotal.today_xPersons += today.xPersons;
+        blockTotal.cum_xPersons += cum.xPersons;
+        blockTotal.today_xLeft += today.xLeft;
+        blockTotal.cum_xLeft += cum.xLeft;
+        blockTotal.today_supLHouses += today.supLHouses;
+        blockTotal.cum_supLHouses += cum.supLHouses;
+        blockTotal.today_supUnexamPersons += today.supUnexamPersons;
+        blockTotal.cum_supUnexamPersons += cum.supUnexamPersons;
+        blockTotal.today_totalPersons += today.totalPersons;
+        blockTotal.cum_totalPersons += cum.totalPersons;
+        blockTotal.today_suspects += today.suspects;
+        blockTotal.cum_suspects += cum.suspects;
+
+        const dispToday = (val) => (today.hasEntry ? val : '<span class="text-slate-300">-</span>');
+
+        const tr = document.createElement('tr');
+        tr.title = `Click to enter or edit ${facility} for ${selectedReportDate}`;
+        tr.onclick = () => {
+          selectedEntryDate = selectedReportDate;
+          selectedEntryFacility = facility;
+          switchTab('entry');
+        };
+
+        tr.innerHTML = `
+          <td class="sticky-col-1 font-semibold text-slate-600">${idx + 1}</td>
+          <td class="sticky-col-2 facility-cell">
+            <div class="flex items-center justify-between gap-2">
+              <span>${facility}</span>
+              ${!today.hasEntry ? '<span class="no-print px-1.5 py-0.5 text-[9px] font-bold rounded bg-amber-100 text-amber-800">Pending</span>' : ''}
+            </div>
+          </td>
+          <td class="font-semibold">${dispToday(today.teams)}</td>
+          <td>${dispToday(today.housesVisited)}</td>
+          <td class="cum-cell">${cum.housesVisited}</td>
+          <td>${dispToday(today.lHouses)}</td>
+          <td class="cum-cell">${cum.lHouses}</td>
+          <td>${dispToday(today.xHouses)}</td>
+          <td class="cum-cell">${cum.xHouses}</td>
+          <td>${dispToday(today.lPersons)}</td>
+          <td class="cum-cell">${cum.lPersons}</td>
+          <td>${dispToday(today.xConverted)}</td>
+          <td class="cum-cell">${cum.xConverted}</td>
+          <td>${dispToday(today.xPersons)}</td>
+          <td class="cum-cell">${cum.xPersons}</td>
+          <td>${dispToday(today.xLeft)}</td>
+          <td class="cum-cell">${cum.xLeft}</td>
+          <td>${dispToday(today.supLHouses)}</td>
+          <td class="cum-cell">${cum.supLHouses}</td>
+          <td>${dispToday(today.supUnexamPersons)}</td>
+          <td class="cum-cell">${cum.supUnexamPersons}</td>
+          <td class="font-bold text-teal-800">${dispToday(today.totalPersons)}</td>
+          <td class="cum-cell font-bold">${cum.totalPersons}</td>
+          <td class="font-bold ${today.suspects > 0 ? 'text-rose-600' : ''}">${dispToday(today.suspects)}</td>
+          <td class="cum-cell font-bold">${cum.suspects}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      tfoot.innerHTML = `
+        <tr>
+          <td class="sticky-col-1"></td>
+          <td class="sticky-col-2 text-left pl-2.5 uppercase tracking-wide">TOTAL</td>
+          <td>${blockTotal.teams}</td>
+          <td>${blockTotal.today_housesVisited}</td>
+          <td>${blockTotal.cum_housesVisited}</td>
+          <td>${blockTotal.today_lHouses}</td>
+          <td>${blockTotal.cum_lHouses}</td>
+          <td>${blockTotal.today_xHouses}</td>
+          <td>${blockTotal.cum_xHouses}</td>
+          <td>${blockTotal.today_lPersons}</td>
+          <td>${blockTotal.cum_lPersons}</td>
+          <td>${blockTotal.today_xConverted}</td>
+          <td>${blockTotal.cum_xConverted}</td>
+          <td>${blockTotal.today_xPersons}</td>
+          <td>${blockTotal.cum_xPersons}</td>
+          <td>${blockTotal.today_xLeft}</td>
+          <td>${blockTotal.cum_xLeft}</td>
+          <td>${blockTotal.today_supLHouses}</td>
+          <td>${blockTotal.cum_supLHouses}</td>
+          <td>${blockTotal.today_supUnexamPersons}</td>
+          <td>${blockTotal.cum_supUnexamPersons}</td>
+          <td class="text-teal-900">${blockTotal.today_totalPersons}</td>
+          <td>${blockTotal.cum_totalPersons}</td>
+          <td class="text-rose-700">${blockTotal.today_suspects}</td>
+          <td>${blockTotal.cum_suspects}</td>
+        </tr>
+      `;
+
+      // Update Top KPI Summary Cards
+      document.getElementById('kpiTeams').textContent = blockTotal.teams;
+      document.getElementById('kpiReportingStatus').textContent = `${blockTotal.reportedCount}/${appState.facilities.length} Facilities Reported`;
+      document.getElementById('kpiHousesToday').textContent = blockTotal.today_housesVisited.toLocaleString('en-IN');
+      document.getElementById('kpiHousesCum').textContent = blockTotal.cum_housesVisited.toLocaleString('en-IN');
+      document.getElementById('kpiPersonsToday').textContent = blockTotal.today_totalPersons.toLocaleString('en-IN');
+      document.getElementById('kpiPersonsCum').textContent = blockTotal.cum_totalPersons.toLocaleString('en-IN');
+      document.getElementById('kpiXLeftToday').textContent = blockTotal.today_xLeft.toLocaleString('en-IN');
+      document.getElementById('kpiXLeftCum').textContent = blockTotal.cum_xLeft.toLocaleString('en-IN');
+      document.getElementById('kpiSuspectsToday').textContent = blockTotal.today_suspects.toLocaleString('en-IN');
+      document.getElementById('kpiSuspectsCum').textContent = blockTotal.cum_suspects.toLocaleString('en-IN');
+    }
+
+    // =========================================================================
+    // VIEW 2 RENDERING: ADD / EDIT DAILY ENTRY
+    // =========================================================================
+    function renderEntryView() {
+      const sortedDates = getSortedDates();
+      if (!sortedDates.includes(selectedEntryDate) && sortedDates.length > 0) {
+        selectedEntryDate = sortedDates[0];
+      }
+      if (!appState.facilities.includes(selectedEntryFacility) && appState.facilities.length > 0) {
+        selectedEntryFacility = appState.facilities[0];
+      }
+
+      // Populate Date Dropdown
+      const dateSelect = document.getElementById('entryDateSelect');
+      dateSelect.innerHTML = sortedDates.map(d => `<option value="${d}" ${d === selectedEntryDate ? 'selected' : ''}>${d}</option>`).join('');
+
+      // Render Facility List with Status Pills
+      const listContainer = document.getElementById('entryFacilityList');
+      listContainer.innerHTML = '';
+      const dayRecords = appState.records[selectedEntryDate] || {};
+      let enteredCount = 0;
+
+      appState.facilities.forEach((fac, index) => {
+        const hasEntry = !!dayRecords[fac];
+        if (hasEntry) enteredCount++;
+        const isSelected = fac === selectedEntryFacility;
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.onclick = () => {
+          selectedEntryFacility = fac;
+          renderEntryView();
+        };
+        btn.className = isSelected
+          ? 'w-full text-left px-3.5 py-2.5 rounded-xl bg-[#0f4c81] text-white font-bold text-xs sm:text-sm flex items-center justify-between shadow-xs transition'
+          : 'w-full text-left px-3.5 py-2.5 rounded-xl bg-slate-50 hover:bg-sky-50 text-slate-800 border border-slate-200 font-semibold text-xs sm:text-sm flex items-center justify-between transition';
+
+        const statusBadge = hasEntry
+          ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${isSelected ? 'bg-teal-400 text-slate-950' : 'bg-emerald-100 text-emerald-800'}">Entered</span>`
+          : `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${isSelected ? 'bg-amber-300 text-slate-950' : 'bg-amber-100 text-amber-800'}">Pending</span>`;
+
+        btn.innerHTML = `
+          <span>${index + 1}. ${fac}</span>
+          ${statusBadge}
+        `;
+        listContainer.appendChild(btn);
+      });
+
+      document.getElementById('entryCompletionBadge').textContent = `${enteredCount}/${appState.facilities.length} Entered`;
+
+      // Populate Form Fields
+      document.getElementById('formFacilityName').textContent = selectedEntryFacility;
+      document.getElementById('formDateDisplay').textContent = selectedEntryDate;
+      document.getElementById('prevDateLabel').textContent = selectedEntryDate;
+
+      const existing = dayRecords[selectedEntryFacility];
+      const statusPill = document.getElementById('formStatusPill');
+
+      if (existing) {
+        statusPill.textContent = 'Entered (Editing)';
+        statusPill.className = 'self-start sm:self-center px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800';
+      } else {
+        statusPill.textContent = 'Pending Entry';
+        statusPill.className = 'self-start sm:self-center px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800';
+      }
+
+      const fields = [
+        'teams', 'housesVisited', 'lHouses', 'xHouses',
+        'lPersons', 'xConverted', 'xPersons', 'xLeft',
+        'supLHouses', 'supUnexamPersons', 'suspects'
+      ];
+
+      fields.forEach(f => {
+        const inp = document.getElementById('inp_' + f);
+        inp.value = existing ? existing[f] : '';
+      });
+
+      updateLiveFormPreview();
+    }
+
+    function onEntryDateChange(newDate) {
+      selectedEntryDate = newDate;
+      selectedReportDate = newDate;
+      renderEntryView();
+    }
+
+    function updateLiveFormPreview() {
+      const getVal = (id) => {
+        const v = parseInt(document.getElementById(id).value, 10);
+        return isNaN(v) || v < 0 ? 0 : v;
+      };
+
+      const housesVisited = getVal('inp_housesVisited');
+      const lHouses = getVal('inp_lHouses');
+      const xHouses = getVal('inp_xHouses');
+      const lPersons = getVal('inp_lPersons');
+      const xPersons = getVal('inp_xPersons');
+      const supUnexamPersons = getVal('inp_supUnexamPersons');
+      const suspects = getVal('inp_suspects');
+
+      const totalPersonsToday = lPersons + xPersons + supUnexamPersons;
+      document.getElementById('prevTotalPersonsToday').textContent = totalPersonsToday.toLocaleString('en-IN');
+
+      // Validation Check: L + X vs Total Houses Visited
+      const warnBox = document.getElementById('validationWarning');
+      const warnText = document.getElementById('validationWarningText');
+      if (housesVisited > 0 && (lHouses + xHouses !== housesVisited)) {
+        warnBox.classList.remove('hidden');
+        warnText.textContent = `Note: 'L' Houses (${lHouses}) + 'X' Houses (${xHouses}) = ${lHouses + xHouses}, whereas Total Houses Visited = ${housesVisited}. Please verify if intentional.`;
+      } else {
+        warnBox.classList.add('hidden');
+      }
+
+      // Compute Cumulative till selectedEntryDate including current input
+      const sortedDates = getSortedDates();
+      const targetTime = parseDateToTimestamp(selectedEntryDate);
+      let priorHouses = 0;
+      let priorPersons = 0;
+      let priorSuspects = 0;
+
+      for (const d of sortedDates) {
+        if (parseDateToTimestamp(d) < targetTime) {
+          const rec = (appState.records[d] || {})[selectedEntryFacility];
+          if (rec) {
+            priorHouses += Number(rec.housesVisited || 0);
+            priorPersons += Number(rec.lPersons || 0) + Number(rec.xPersons || 0) + Number(rec.supUnexamPersons || 0);
+            priorSuspects += Number(rec.suspects || 0);
+          }
+        }
+      }
+
+      document.getElementById('prevCumHouses').textContent = (priorHouses + housesVisited).toLocaleString('en-IN');
+      document.getElementById('prevCumPersons').textContent = (priorPersons + totalPersonsToday).toLocaleString('en-IN');
+      document.getElementById('prevCumSuspects').textContent = (priorSuspects + suspects).toLocaleString('en-IN');
+    }
+
+    function saveDailyEntry(event, moveToNext) {
+      if (event) event.preventDefault();
+
+      const getVal = (id) => {
+        const raw = document.getElementById(id).value.trim();
+        if (raw === '') return 0;
+        const v = parseInt(raw, 10);
+        return isNaN(v) || v < 0 ? 0 : v;
+      };
+
+      const recordObj = {
+        teams: getVal('inp_teams'),
+        housesVisited: getVal('inp_housesVisited'),
+        lHouses: getVal('inp_lHouses'),
+        xHouses: getVal('inp_xHouses'),
+        lPersons: getVal('inp_lPersons'),
+        xConverted: getVal('inp_xConverted'),
+        xPersons: getVal('inp_xPersons'),
+        xLeft: getVal('inp_xLeft'),
+        supLHouses: getVal('inp_supLHouses'),
+        supUnexamPersons: getVal('inp_supUnexamPersons'),
+        suspects: getVal('inp_suspects')
+      };
+
+      if (!appState.records[selectedEntryDate]) {
+        appState.records[selectedEntryDate] = {};
+      }
+      appState.records[selectedEntryDate][selectedEntryFacility] = recordObj;
+      saveAppState();
+
+      showToast(`Saved ${selectedEntryFacility} (${selectedEntryDate})`);
+
+      if (moveToNext) {
+        const curIdx = appState.facilities.indexOf(selectedEntryFacility);
+        const nextIdx = (curIdx + 1) % appState.facilities.length;
+        selectedEntryFacility = appState.facilities[nextIdx];
+      }
+
+      renderEntryView();
+    }
+
+    function clearCurrentFacilityEntry() {
+      if (appState.records[selectedEntryDate] && appState.records[selectedEntryDate][selectedEntryFacility]) {
+        delete appState.records[selectedEntryDate][selectedEntryFacility];
+        saveAppState();
+        showToast(`Cleared entry for ${selectedEntryFacility} on ${selectedEntryDate}`);
+        renderEntryView();
+      } else {
+        document.getElementById('dailyEntryForm').reset();
+        updateLiveFormPreview();
+        showToast('Form cleared');
+      }
+    }
+
+    // =========================================================================
+    // VIEW 3 RENDERING: FACILITY-WISE PROGRESS & BACKUP
+    // =========================================================================
+    function renderFacilityView() {
+      const select = document.getElementById('facilityProgressSelect');
+      const currentVal = select.value || appState.facilities[0];
+      select.innerHTML = appState.facilities.map(f => `<option value="${f}" ${f === currentVal ? 'selected' : ''}>${f}</option>`).join('');
+      renderFacilityProgressTable();
+    }
+
+    function renderFacilityProgressTable() {
+      const facility = document.getElementById('facilityProgressSelect').value;
+      document.getElementById('facilityProgressHeading').textContent = `Date-Wise Campaign Progress — ${facility}`;
+
+      const tbody = document.getElementById('facilityProgressBody');
+      tbody.innerHTML = '';
+      const sortedDates = getSortedDates();
+
+      sortedDates.forEach((dateStr, idx) => {
+        const { today, cum } = getFacilityMetricsForDate(facility, dateStr);
+        const disp = (v) => (today.hasEntry ? v : '<span class="text-slate-300">-</span>');
+
+        const tr = document.createElement('tr');
+        tr.onclick = () => {
+          selectedReportDate = dateStr;
+          selectedEntryDate = dateStr;
+          selectedEntryFacility = facility;
+          switchTab('entry');
+        };
+
+        tr.innerHTML = `
+          <td class="sticky-col-1 font-semibold text-slate-600">${idx + 1}</td>
+          <td class="sticky-col-2 font-bold text-slate-900">${dateStr}</td>
+          <td>
+            ${today.hasEntry
+              ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800">Entered</span>'
+              : '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800">Pending</span>'}
+          </td>
+          <td class="font-semibold">${disp(today.teams)}</td>
+          <td>${disp(today.housesVisited)}</td><td class="cum-cell">${cum.housesVisited}</td>
+          <td>${disp(today.lHouses)}</td><td class="cum-cell">${cum.lHouses}</td>
+          <td>${disp(today.xHouses)}</td><td class="cum-cell">${cum.xHouses}</td>
+          <td>${disp(today.lPersons)}</td><td class="cum-cell">${cum.lPersons}</td>
+          <td>${disp(today.xConverted)}</td><td class="cum-cell">${cum.xConverted}</td>
+          <td>${disp(today.xPersons)}</td><td class="cum-cell">${cum.xPersons}</td>
+          <td>${disp(today.xLeft)}</td><td class="cum-cell">${cum.xLeft}</td>
+          <td>${disp(today.supLHouses)}</td><td class="cum-cell">${cum.supLHouses}</td>
+          <td>${disp(today.supUnexamPersons)}</td><td class="cum-cell">${cum.supUnexamPersons}</td>
+          <td class="font-bold text-teal-800">${disp(today.totalPersons)}</td><td class="cum-cell font-bold">${cum.totalPersons}</td>
+          <td class="font-bold">${disp(today.suspects)}</td><td class="cum-cell font-bold">${cum.suspects}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    // =========================================================================
+    // CUSTOM MODALS (ADD DATE / ADD FACILITY / RESET CONFIRMATION)
+    // =========================================================================
+    function openModal({ title, desc, bodyHTML, confirmText, onConfirm }) {
+      const modal = document.getElementById('customModal');
+      document.getElementById('modalTitle').textContent = title;
+      document.getElementById('modalDesc').textContent = desc;
+      document.getElementById('modalBody').innerHTML = bodyHTML || '';
+      const confirmBtn = document.getElementById('modalConfirmBtn');
+      const cancelBtn = document.getElementById('modalCancelBtn');
+
+      confirmBtn.textContent = confirmText || 'Confirm';
+      modal.classList.remove('hidden');
+
+      cancelBtn.onclick = () => modal.classList.add('hidden');
+      confirmBtn.onclick = () => {
+        if (onConfirm()) {
+          modal.classList.add('hidden');
+        }
+      };
+    }
+
+    function openAddDateModal() {
+      openModal({
+        title: 'Add New Campaign Date',
+        desc: 'Select a date from the calendar below to add it to the LCDC reporting schedule.',
+        bodyHTML: `
+          <label class="block text-xs font-bold text-slate-700 mb-1.5">Choose Date:</label>
+          <input type="date" id="newCalendarDateInput" value="2026-12-18" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 font-bold text-sm" />
+        `,
+        confirmText: 'Add Date',
+        onConfirm: () => {
+          const val = document.getElementById('newCalendarDateInput').value;
+          if (!val) return false;
+          const [y, m, d] = val.split('-');
+          const formatted = `${d}.${m}.${y}`;
+          if (!appState.dates.includes(formatted)) {
+            appState.dates.push(formatted);
+            saveAppState();
+          }
+          selectedReportDate = formatted;
+          selectedEntryDate = formatted;
+          renderReportView();
+          if (!document.getElementById('view-entry').classList.contains('hidden')) {
+            renderEntryView();
+          }
+          showToast(`Date ${formatted} selected`);
+          return true;
+        }
+      });
+    }
+
+    function openAddFacilityModal() {
+      openModal({
+        title: 'Add New Health Facility (SDH/CHC/PHC)',
+        desc: 'Enter the official name of the facility under Block Dag.',
+        bodyHTML: `
+          <label class="block text-xs font-bold text-slate-700 mb-1.5">Facility Name:</label>
+          <input type="text" id="newFacilityNameInput" placeholder="e.g. PHC Harnawada" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 font-semibold text-sm" />
+        `,
+        confirmText: 'Add Facility',
+        onConfirm: () => {
+          const name = document.getElementById('newFacilityNameInput').value.trim();
+          if (!name) {
+            showToast('Please enter a facility name', 'error');
+            return false;
+          }
+          if (!appState.facilities.includes(name)) {
+            appState.facilities.push(name);
+            saveAppState();
+            showToast(`Added ${name}`);
+          }
+          renderFacilityView();
+          return true;
+        }
+      });
+    }
+
+    function confirmResetToExcelData() {
+      openModal({
+        title: 'Reset to Original Excel Data?',
+        desc: 'This will restore the exact original dataset (09.12.2026 to 17.12.2026) and overwrite any custom edits stored in this browser.',
+        bodyHTML: '',
+        confirmText: 'Yes, Reset Data',
+        onConfirm: () => {
+          appState = getDefaultAppState();
+          saveAppState();
+          selectedReportDate = '10.12.2026';
+          selectedEntryDate = '10.12.2026';
+          selectedEntryFacility = 'SDH Dag';
+          renderReportView();
+          renderFacilityView();
+          showToast('Restored original Excel dataset');
+          return true;
+        }
+      });
+    }
+
+    // =========================================================================
+    // EXPORT TO CSV / EXCEL, WHATSAPP SUMMARY & JSON BACKUP
+    // =========================================================================
+    function buildCSVRowsForDate(dateStr) {
+      const headers = [
+        'S. No',
+        'Name of SDH/CHC/PHC',
+        'Total no. of search teams',
+        'Total houses visited (Today)', 'Total houses visited (Cum. till date)',
+        'No. of L houses (Today)', 'No. of L houses (Cum. till date)',
+        'No. of X houses (Today)', 'No. of X houses (Cum. till date)',
+        'Persons examined in L houses (Today)', 'Persons examined in L houses (Cum. till date)',
+        'X houses converted to L (Today)', 'X houses converted to L (Cum. till date)',
+        'Persons examined in X houses (Today)', 'Persons examined in X houses (Cum. till date)',
+        'X houses left at end of day (Today)', 'X houses left at end of day (Cum. till date)',
+        'L houses checked by supervisor (Today)', 'L houses checked by supervisor (Cum. till date)',
+        'Unexamined persons examined by sup. (Today)', 'Unexamined persons examined by sup. (Cum. till date)',
+        'Total persons examined 1+2+3 (Today)', 'Total persons examined 1+2+3 (Cum. till date)',
+        'Suspects identified (Today)', 'Suspects identified (Cum. till date)'
+      ];
+
+      const lines = [
+        `"ANNEXURE - XV | DAILY DISTRICT REPORTING FORMAT (FORM MR3) - LCDC"`,
+        `"District: JHALAWAR","Block: DAG","Date: ${dateStr}"`,
+        headers.map(h => `"${h}"`).join(',')
+      ];
+
+      const totals = new Array(22).fill(0);
+
+      appState.facilities.forEach((fac, idx) => {
+        const { today, cum } = getFacilityMetricsForDate(fac, dateStr);
+        const vals = [
+          today.teams,
+          today.housesVisited, cum.housesVisited,
+          today.lHouses, cum.lHouses,
+          today.xHouses, cum.xHouses,
+          today.lPersons, cum.lPersons,
+          today.xConverted, cum.xConverted,
+          today.xPersons, cum.xPersons,
+          today.xLeft, cum.xLeft,
+          today.supLHouses, cum.supLHouses,
+          today.supUnexamPersons, cum.supUnexamPersons,
+          today.totalPersons, cum.totalPersons,
+          today.suspects, cum.suspects
+        ];
+        vals.forEach((v, i) => { totals[i] = (totals[i] || 0) + v; });
+
+        lines.push([idx + 1, `"${fac}"`, ...vals].join(','));
+      });
+
+      lines.push(['""', '"TOTAL"', ...totals].join(','));
+      return lines.join('\r\n');
+    }
+
+    function downloadTextFile(filename, content, mimeType) {
+      const blob = new Blob([content], { type: mimeType });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function exportCurrentDateCSV() {
+      const csv = '\uFEFF' + buildCSVRowsForDate(selectedReportDate);
+      downloadTextFile(`LCDC_Block_Dag_${selectedReportDate.replace(/\./g, '-')}.csv`, csv, 'text/csv;charset=utf-8;');
+      showToast(`Exported report for ${selectedReportDate}`);
+    }
+
+    function exportAllDatesCSV() {
+      const sortedDates = getSortedDates();
+      const blocks = sortedDates.map(d => buildCSVRowsForDate(d));
+      const csv = '\uFEFF' + blocks.join('\r\n\r\n');
+      downloadTextFile(`LCDC_Block_Dag_All_Dates_Report.csv`, csv, 'text/csv;charset=utf-8;');
+      showToast('Exported all dates report');
+    }
+
+    function copyWhatsAppSummary() {
+      let teams = 0, housesT = 0, housesC = 0, personsT = 0, personsC = 0, xLeftT = 0, suspT = 0, suspC = 0, reported = 0;
+
+      const facilityLines = appState.facilities.map((fac, i) => {
+        const { today, cum } = getFacilityMetricsForDate(fac, selectedReportDate);
+        if (today.hasEntry) reported++;
+        teams += today.teams;
+        housesT += today.housesVisited;
+        housesC += cum.housesVisited;
+        personsT += today.totalPersons;
+        personsC += cum.totalPersons;
+        xLeftT += today.xLeft;
+        suspT += today.suspects;
+        suspC += cum.suspects;
+
+        if (!today.hasEntry) return `${i + 1}. ${fac}: Pending`;
+        return `${i + 1}. ${fac}: Teams ${today.teams} | Houses ${today.housesVisited} (Cum ${cum.housesVisited}) | Examined ${today.totalPersons} (Cum ${cum.totalPersons}) | Suspects ${today.suspects}`;
+      });
+
+      const summary = [
+        `*LCDC DAILY REPORT (FORM MR3)*`,
+        `District: *JHALAWAR* | Block: *DAG*`,
+        `Date: *${selectedReportDate}* (${reported}/${appState.facilities.length} Reported)`,
+        `--------------------------------`,
+        `• Search Teams: *${teams}*`,
+        `• Houses Visited: *${housesT}* (Cum: *${housesC}*)`,
+        `• Persons Examined: *${personsT}* (Cum: *${personsC}*)`,
+        `• 'X' Houses Left Today: *${xLeftT}*`,
+        `• Suspects Identified: *${suspT}* (Cum: *${suspC}*)`,
+        `--------------------------------`,
+        `*Facility-Wise Summary:*`,
+        ...facilityLines
+      ].join('\n');
+
+      // Use textarea + execCommand('copy') for reliable iFrame clipboard copy
+      const ta = document.createElement('textarea');
+      ta.value = summary;
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('WhatsApp daily report copied to clipboard!');
+      } catch (err) {
+        showToast('Unable to copy summary', 'error');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function downloadJSONBackup() {
+      const json = JSON.stringify(appState, null, 2);
+      downloadTextFile(`LCDC_Dag_Backup_${selectedReportDate.replace(/\./g, '-')}.json`, json, 'application/json');
+      showToast('JSON backup downloaded');
+    }
+
+    function restoreJSONBackup(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (parsed && Array.isArray(parsed.facilities) && Array.isArray(parsed.dates) && parsed.records) {
+            appState = parsed;
+            saveAppState();
+            renderReportView();
+            renderFacilityView();
+            showToast('Backup restored successfully!');
+          } else {
+            showToast('Invalid backup file format', 'error');
+          }
+        } catch (err) {
+          showToast('Error reading JSON file', 'error');
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = '';
+    }
+
+    // Initialize App on Window Load
+    window.onload = function () {
+      renderReportView();
+    };
+  </script>
+</body>
+</html>
