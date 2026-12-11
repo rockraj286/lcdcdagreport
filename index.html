@@ -126,19 +126,24 @@
       font-weight: 600;
       cursor: pointer;
     }
+    .date-pill.today-pill {
+      border-color: #0d9488;
+      background: #f0fdfa;
+      color: #0f766e;
+    }
     .date-pill.active {
       background: var(--primary);
       color: #fff;
       border-color: var(--primary);
     }
-    .date-pill.future-pill {
+    .date-pill.locked-pill {
       background: #f1f5f9;
-      color: #64748b;
-      border-style: dashed;
+      color: #475569;
     }
-    .date-pill.future-pill.active {
-      background: #475569;
+    .date-pill.locked-pill.active {
+      background: #334155;
       color: #fff;
+      border-color: #334155;
     }
     .date-input {
       padding: 6px 10px;
@@ -193,7 +198,7 @@
     table.mr3 tbody tr:hover { background: #eff6ff; }
     table.mr3 tbody tr.pending-row { background: #fffbeb; }
     table.mr3 tbody tr.pending-row:hover { background: #fef3c7; }
-    table.mr3 tbody tr.locked-row { background: #f8fafc; color: #64748b; cursor: not-allowed; }
+    table.mr3 tbody tr.locked-row { background: #f8fafc; color: #475569; cursor: not-allowed; }
     table.mr3 tbody tr.locked-row:hover { background: #f1f5f9; }
     table.mr3 td.fac-name {
       text-align: left;
@@ -275,13 +280,13 @@
 
     .today-badge {
       display: inline-block;
-      background: #dbeafe;
-      color: #1e40af;
+      background: #dcfce7;
+      color: #166534;
       font-size: 12px;
       font-weight: 700;
       padding: 5px 10px;
       border-radius: 6px;
-      border: 1px solid #93c5fd;
+      border: 1px solid #86efac;
     }
 
     .live-calc-bar {
@@ -447,7 +452,7 @@
       </table>
     </div>
     <p class="no-print" style="font-size:11.5px;color:#64748b;margin-top:8px;">
-      💡 Tip: Aaj ya pichhli date ki kisi bhi Sanstha row par click karke data add/edit karein. Future dates (🔒) par advance entry allowed nahi hai.
+      💡 Tip: Sirf aaj ki date (✏️) par click karke data add/edit kiya ja sakta hai. Jo date nikal chuki hai ya aane wali hai (🔒) wo View-Only locked hai.
     </p>
 
     <div class="print-signatures">
@@ -461,8 +466,8 @@
   <div id="viewEntry" class="card" style="display:none;">
     <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;border-bottom:1px solid #e2e8f0;padding-bottom:10px;">
       <div>
-        <h2 style="font-size:16px;color:var(--primary);">Daily Facility Entry Form (Supabase Live Save)</h2>
-        <p style="font-size:12px;color:var(--muted);">Sirf aaj ya pichhli tareekh ki entry allowed hai — agle din ki advance entry ek din pehle nahi ho sakti.</p>
+        <h2 style="font-size:16px;color:var(--primary);">Daily Facility Entry Form (Only Today Editable)</h2>
+        <p style="font-size:12px;color:var(--muted);">Jo date nikal chuki hai (Old Date) aur aane wali date dono locked hain — operator sirf aaj ki date mein entry kar sakta hai.</p>
       </div>
       <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
         <span id="todayEntryBadge" class="today-badge">Aaj ki Date: --</span>
@@ -472,7 +477,7 @@
 
     <div class="form-grid" style="background:#f8fafc;padding:12px;border-radius:8px;border:1px solid #e2e8f0;">
       <div class="field">
-        <label>Reporting Date * (Max: Aaj ki Date)</label>
+        <label>Reporting Date * (Locked to Today Only 🔒)</label>
         <input type="date" id="entryDate" onchange="populateEntryForm()" oninput="populateEntryForm()" />
       </div>
       <div class="field">
@@ -705,8 +710,16 @@
     return `${d}.${m}.${y}`;
   }
 
+  function isPastDate(isoDate) {
+    return Boolean(isoDate && isoDate < TODAY_IST);
+  }
+
   function isFutureDate(isoDate) {
     return Boolean(isoDate && isoDate > TODAY_IST);
+  }
+
+  function isLockedDate(isoDate) {
+    return Boolean(isoDate && isoDate !== TODAY_IST);
   }
 
   function escapeHtml(str) {
@@ -719,11 +732,14 @@
 
   function applyDateValidationLimits() {
     document.getElementById("todayTopBadge").textContent = `📅 Today (IST): ${formatDisplayDate(TODAY_IST)}`;
-    document.getElementById("todayEntryBadge").textContent = `Aaj ki Date: ${formatDisplayDate(TODAY_IST)} (Max Allowed)`;
+    document.getElementById("todayEntryBadge").textContent = `Aaj ki Date: ${formatDisplayDate(TODAY_IST)} (Only Today Editable)`;
     document.getElementById("teamReportDateLabel").textContent = `Report Date: ${formatDisplayDate(TODAY_IST)}`;
+
+    // Lock entryDate picker strictly to TODAY_IST (both min & max)
     const entryInput = document.getElementById("entryDate");
+    entryInput.min = TODAY_IST;
     entryInput.max = TODAY_IST;
-    if (entryInput.value && isFutureDate(entryInput.value)) {
+    if (!entryInput.value || isLockedDate(entryInput.value)) {
       entryInput.value = TODAY_IST;
     }
   }
@@ -828,7 +844,7 @@
       renderReportTable();
       renderTeamReport();
 
-      if (activeTab === "entry") {
+      if (isManual && activeTab === "entry") {
         populateEntryForm();
       }
     } finally {
@@ -865,26 +881,42 @@
 
     const pillsDiv = document.getElementById("datePills");
     pillsDiv.innerHTML = sortedDates.map(d => {
-      const future = isFutureDate(d);
+      const locked = isLockedDate(d);
+      const isToday = d === TODAY_IST;
+      const pillClass = isToday ? "today-pill" : "locked-pill";
+      const icon = isToday ? "✏️" : "🔒";
+      const tip = isPastDate(d)
+        ? "Old Date Locked (View Only)"
+        : isFutureDate(d)
+          ? "Future Date Locked"
+          : "Today's Report (Editable)";
+
       return `
-        <button class="date-pill ${d === selectedDate ? 'active' : ''} ${future ? 'future-pill' : ''}"
+        <button class="date-pill ${pillClass} ${d === selectedDate ? 'active' : ''}"
                 onclick="selectDate('${d}')"
-                title="${future ? 'Advance entry locked (Future Date)' : 'View / Edit Report'}">
-          ${formatDisplayDate(d)} ${future ? '🔒' : ''}
+                title="${tip}">
+          ${formatDisplayDate(d)} ${icon}
         </button>
       `;
     }).join("");
 
     document.getElementById("customDateInput").value = selectedDate;
+
+    let statusText = "(Today - Editable ✏️)";
+    if (isPastDate(selectedDate)) statusText = "(Old Date - Locked 🔒 View Only)";
+    else if (isFutureDate(selectedDate)) statusText = "(Future Date - Locked 🔒)";
+
     document.getElementById("reportDateLabel").textContent =
-      `Date: ${formatDisplayDate(selectedDate)} ${isFutureDate(selectedDate) ? '(Future Date - Locked 🔒)' : ''}`;
+      `Date: ${formatDisplayDate(selectedDate)} ${statusText}`;
   }
 
   function selectDate(d) {
     if (!d) return;
     selectedDate = d;
-    if (isFutureDate(d)) {
-      showBanner(`🔒 ${formatDisplayDate(d)} aane wali tareekh hai — aaj (${formatDisplayDate(TODAY_IST)}) aap agle din ki entry nahi kar sakte.`, "warn");
+    if (isPastDate(d)) {
+      showBanner(`🔒 Old Date Locked (${formatDisplayDate(d)}): Yeh date nikal chuki hai — operator purane data mein change nahi kar sakta (View Only).`, "warn");
+    } else if (isFutureDate(d)) {
+      showBanner(`🔒 Future Date Locked (${formatDisplayDate(d)}): Aaj (${formatDisplayDate(TODAY_IST)}) agle din ki advance entry nahi ho sakti.`, "warn");
     } else {
       hideBanner();
     }
@@ -936,7 +968,7 @@
     const rows = computeRowsForDate(selectedDate);
     const tbody = document.getElementById("mr3Body");
     const tfoot = document.getElementById("mr3Foot");
-    const future = isFutureDate(selectedDate);
+    const locked = isLockedDate(selectedDate);
 
     const totals = {
       teams: 0,
@@ -970,11 +1002,16 @@
       totals.t_susp += row.t.suspects; totals.c_susp += row.c.suspects;
 
       const dash = (val) => (!row.hasEntry && val === 0) ? "-" : val;
-      const rowClass = future ? "locked-row" : (row.hasEntry ? "" : "pending-row");
-      const statusIcon = future ? "🔒" : (row.hasEntry ? "" : "⚠️");
+      const rowClass = locked ? "locked-row" : (row.hasEntry ? "" : "pending-row");
+      const statusIcon = locked ? "🔒" : (row.hasEntry ? "✅" : "⚠️");
+      const rowTip = isPastDate(selectedDate)
+        ? "Old Date Locked (View Only)"
+        : isFutureDate(selectedDate)
+          ? "Future Date Locked"
+          : `Click to add/edit ${row.fac.name}`;
 
       return `
-        <tr class="${rowClass}" onclick="openEntryFor(${row.fac.id})" title="${future ? 'Future Date Locked' : 'Click to add/edit ' + row.fac.name}">
+        <tr class="${rowClass}" onclick="openEntryFor(${row.fac.id})" title="${rowTip}">
           <td>${row.fac.id}</td>
           <td class="fac-name">${row.fac.name} ${statusIcon}</td>
           <td>${dash(row.t.teams)}</td>
@@ -1047,7 +1084,8 @@
 
     if (tab === "entry") {
       applyDateValidationLimits();
-      document.getElementById("entryDate").value = isFutureDate(selectedDate) ? TODAY_IST : selectedDate;
+      // Always open Entry Form on TODAY_IST (past & future dates locked)
+      document.getElementById("entryDate").value = TODAY_IST;
       populateEntryForm();
     } else if (tab === "teams") {
       renderTeamReport();
@@ -1055,14 +1093,21 @@
   }
 
   function openEntryFor(facId) {
-    if (isFutureDate(selectedDate)) {
+    if (isPastDate(selectedDate)) {
       showBanner(
-        `⛔ Advance Entry Allowed Nahi Hai: Aaj ${formatDisplayDate(TODAY_IST)} hai — aap ${formatDisplayDate(selectedDate)} ki entry ek din pehle nahi kar sakte!`,
+        `⛔ Old Date Locked: ${formatDisplayDate(selectedDate)} nikal chuki hai — operator purane data mein change nahi kar sakta! Sirf aaj (${formatDisplayDate(TODAY_IST)}) ki entry allowed hai.`,
         "warn"
       );
       return;
     }
-    document.getElementById("entryDate").value = selectedDate;
+    if (isFutureDate(selectedDate)) {
+      showBanner(
+        `⛔ Future Date Locked: Aaj ${formatDisplayDate(TODAY_IST)} hai — aap ${formatDisplayDate(selectedDate)} ki advance entry nahi kar sakte!`,
+        "warn"
+      );
+      return;
+    }
+    document.getElementById("entryDate").value = TODAY_IST;
     document.getElementById("entryFacility").value = String(facId);
     switchTab("entry");
   }
@@ -1071,9 +1116,16 @@
     const entryInput = document.getElementById("entryDate");
     let d = entryInput.value;
 
-    if (isFutureDate(d)) {
+    if (isPastDate(d)) {
       showBanner(
-        `⛔ Future Date Blocked: Aaj ${formatDisplayDate(TODAY_IST)} hai. Aap agle din (${formatDisplayDate(d)}) ki entry ek din pehle nahi kar sakte!`,
+        `⛔ Old Date Locked: ${formatDisplayDate(d)} nikal chuki hai. Purani date mein operator change nahi kar sakta!`,
+        "warn"
+      );
+      entryInput.value = TODAY_IST;
+      d = TODAY_IST;
+    } else if (isFutureDate(d)) {
+      showBanner(
+        `⛔ Future Date Locked: Aaj ${formatDisplayDate(TODAY_IST)} hai. Aap agle din (${formatDisplayDate(d)}) ki advance entry nahi kar sakte!`,
         "warn"
       );
       entryInput.value = TODAY_IST;
@@ -1122,12 +1174,14 @@
       return;
     }
 
-    if (isFutureDate(report_date)) {
-      showBanner(
-        `⛔ Advance Entry Blocked: Aaj ${formatDisplayDate(TODAY_IST)} hai — aap ${formatDisplayDate(report_date)} ki entry nahi kar sakte!`,
-        "warn"
-      );
-      alert(`Advance Entry Allowed Nahi Hai!\n\nAaj ki Date: ${formatDisplayDate(TODAY_IST)}\nChuni gayi Date: ${formatDisplayDate(report_date)}`);
+    // Strict Current-Day Only Guard (Blocks both Past & Future Dates)
+    if (report_date !== TODAY_IST) {
+      const reason = isPastDate(report_date)
+        ? `Purani date (${formatDisplayDate(report_date)}) nikal chuki hai — ismein operator change nahi kar sakta!`
+        : `Aane wali date (${formatDisplayDate(report_date)}) ki advance entry allowed nahi hai!`;
+
+      showBanner(`⛔ Date Locked: ${reason} Sirf aaj (${formatDisplayDate(TODAY_IST)}) ki entry ho sakti hai.`, "warn");
+      alert(`Date Locked!\n\n${reason}\n\nSirf Aaj ki Date (${formatDisplayDate(TODAY_IST)}) mein entry allowed hai.`);
       document.getElementById("entryDate").value = TODAY_IST;
       populateEntryForm();
       return;
@@ -1169,7 +1223,7 @@
     }
 
     selectedDate = report_date;
-    await loadFromSupabase();
+    await loadFromSupabase(false);
     showBanner(`✅ ${facObj.name} (${formatDisplayDate(report_date)}) ka data Supabase mein save ho gaya!`, "ok");
 
     if (goNext) {
@@ -1268,12 +1322,12 @@
     btn.textContent = origText;
 
     if (res.error) {
-      alert("Survey Team Save Error: " + res.error.message + "\n\n(Check karein ki Supabase SQL Editor mein lcdc_survey_teams table bana hua hai)");
+      alert("Survey Team Save Error: " + res.error.message);
       return;
     }
 
     resetTeamForm();
-    await loadFromSupabase();
+    await loadFromSupabase(false);
     showBanner(`✅ ${village_name} (${secObj.name}) ki survey team details save ho gayi!`, "ok");
   }
 
@@ -1284,7 +1338,7 @@
       alert("Delete Error: " + error.message);
       return;
     }
-    await loadFromSupabase();
+    await loadFromSupabase(false);
     showBanner(`🗑️ "${villageName}" ki survey team entry delete kar di gayi.`, "warn");
   }
 
@@ -1355,7 +1409,6 @@
       const secHouses = secTeams.reduce((s, t) => s + (Number(t.total_house_survey) || 0), 0);
       const secVillages = new Set(secTeams.map(t => t.village_name.trim().toLowerCase())).size;
 
-      // Sector Group Header
       html += `
         <tr class="sector-hdr-row">
           <td colspan="7">🏥 SECTOR ${fac.id}: ${escapeHtml(fac.name)} &nbsp;|&nbsp; Teams: ${secTeams.length} &nbsp;|&nbsp; Villages: ${secVillages} &nbsp;|&nbsp; Total House Survey: ${secHouses.toLocaleString()}</td>
@@ -1383,7 +1436,6 @@
         `;
       });
 
-      // Sector Sub-total Row
       html += `
         <tr class="sector-sub-row">
           <td colspan="5" style="text-align:right;">Sub-Total (${escapeHtml(fac.name)} — ${secTeams.length} Teams, ${secVillages} Villages):</td>
@@ -1404,14 +1456,11 @@
   }
 
   // ==========================================
-  // EXPORT CSV & WHATSAPP (ACTIVE TAB AWARE)
+  // EXPORT CSV & WHATSAPP
   // ==========================================
   function exportActiveCSV() {
-    if (activeTab === "teams") {
-      exportTeamsCSV();
-    } else {
-      exportMR3CSV();
-    }
+    if (activeTab === "teams") exportTeamsCSV();
+    else exportMR3CSV();
   }
 
   function exportMR3CSV() {
@@ -1480,11 +1529,8 @@
   }
 
   function copyActiveWhatsApp() {
-    if (activeTab === "teams") {
-      copyTeamsWhatsApp();
-    } else {
-      copyMR3WhatsApp();
-    }
+    if (activeTab === "teams") copyTeamsWhatsApp();
+    else copyMR3WhatsApp();
   }
 
   function copyMR3WhatsApp() {
@@ -1538,7 +1584,7 @@
     .subscribe();
 
   // Background silent refresh every 5 minutes (300,000 ms)
-  const AUTO_REFRESH_MS = 5 * 60 * 1000; // 300000 ms = 5 Minutes
+  const AUTO_REFRESH_MS = 5 * 60 * 1000;
   setInterval(() => {
     if (!document.hidden) {
       loadFromSupabase(false);
