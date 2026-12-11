@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>LCDC Daily Reporting — Block Dag, District Jhalawar (Form MR3)</title>
+  <title>LCDC Daily Reporting & Survey Teams — Block Dag, Jhalawar</title>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
     :root {
@@ -98,6 +98,8 @@
     .btn-teal { background: var(--accent); color: #fff; }
     .btn-outline { background: #fff; border: 1px solid var(--border); color: var(--text); }
     .btn-warn { background: #d97706; color: #fff; }
+    .btn-danger { background: #dc2626; color: #fff; padding: 4px 8px; font-size: 11px; }
+    .btn-sm { padding: 4px 9px; font-size: 11.5px; }
 
     .card {
       background: var(--card);
@@ -211,9 +213,48 @@
       color: #0f172a;
     }
 
+    /* Survey Team Sector Report Table */
+    table.team-tbl {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+      min-width: 760px;
+    }
+    table.team-tbl th, table.team-tbl td {
+      border: 1px solid #94a3b8;
+      padding: 7px 10px;
+      text-align: left;
+    }
+    table.team-tbl thead th {
+      background: #e2e8f0;
+      font-weight: 700;
+      color: #0f172a;
+    }
+    table.team-tbl tr.sector-hdr-row td {
+      background: #0f4c81;
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 13px;
+    }
+    table.team-tbl tr.sector-sub-row td {
+      background: #eff6ff;
+      font-weight: 700;
+      color: #1e3a8a;
+    }
+    table.team-tbl tfoot td {
+      background: #dbeafe;
+      font-weight: 800;
+      font-size: 13px;
+      color: #0f172a;
+    }
+    .num-cell { text-align: right !important; font-variant-numeric: tabular-nums; }
+    .center-cell { text-align: center !important; }
+    .tel-link { color: #0f4c81; font-weight: 700; text-decoration: none; }
+    .tel-link:hover { text-decoration: underline; }
+
     .form-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
       gap: 14px;
       margin-top: 12px;
     }
@@ -277,6 +318,8 @@
     .meta-strip {
       display: flex;
       justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
       font-size: 12.5px;
       font-weight: 700;
       margin: 8px 0;
@@ -308,6 +351,8 @@
       .card { border: none; box-shadow: none; padding: 0; }
       table.mr3 { font-size: 9.5px; min-width: 100%; }
       table.mr3 th, table.mr3 td { padding: 3px 4px; }
+      table.team-tbl { font-size: 10.5px; min-width: 100%; }
+      table.team-tbl tr.sector-hdr-row td { background: #e2e8f0 !important; color: #000 !important; -webkit-print-color-adjust: exact; }
       .print-signatures { display: flex; }
     }
   </style>
@@ -316,14 +361,14 @@
 
 <div class="topbar">
   <div>
-    <h1>LCDC Daily Reporting System — Block Dag (Jhalawar)</h1>
-    <p>Leprosy Case Detection Campaign • Annexure-XV / Form MR3 (Live Cloud Sync)</p>
+    <h1>LCDC Daily Reporting & Survey Teams — Block Dag (Jhalawar)</h1>
+    <p>Leprosy Case Detection Campaign • Form MR3 & Sector-Wise Survey Team Report</p>
   </div>
   <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-  <span id="todayTopBadge" class="status-pill">📅 Today (IST): --</span>
-  <span id="dbStatus" class="status-pill" style="display:none;">Connecting to Supabase...</span>
-  <button id="refreshBtn" class="btn btn-outline" style="padding:6px 10px;font-size:12px;" onclick="manualRefresh()">↻ Refresh</button>
-</div>
+    <span id="todayTopBadge" class="status-pill">📅 Today (IST): --</span>
+    <span id="dbStatus" class="status-pill" style="display:none;">Connecting to Supabase...</span>
+    <button id="refreshBtn" class="btn btn-outline" style="padding:6px 10px;font-size:12px;" onclick="manualRefresh()">↻ Refresh</button>
+  </div>
 </div>
 
 <div class="container">
@@ -333,15 +378,16 @@
     <div class="tab-group">
       <button id="tabReportBtn" class="tab-btn active" onclick="switchTab('report')">📊 Date-Wise Report (Form MR3)</button>
       <button id="tabEntryBtn" class="tab-btn" onclick="switchTab('entry')">✏️ Add / Edit Daily Entry</button>
+      <button id="tabTeamsBtn" class="tab-btn" onclick="switchTab('teams')">👥 Survey Team Info (Sector-Wise)</button>
     </div>
     <div class="action-group">
-      <button class="btn btn-outline" onclick="exportCSV()">📥 Excel / CSV</button>
-      <button class="btn btn-teal" onclick="copyWhatsApp()">📲 Copy WhatsApp</button>
+      <button class="btn btn-outline" onclick="exportActiveCSV()">📥 Excel / CSV</button>
+      <button class="btn btn-teal" onclick="copyActiveWhatsApp()">📲 Copy WhatsApp</button>
       <button class="btn btn-primary" onclick="window.print()">🖨️ Print / PDF</button>
     </div>
   </div>
 
-  <!-- REPORT VIEW -->
+  <!-- 1. REPORT VIEW (FORM MR3) -->
   <div id="viewReport" class="card">
     <div class="date-bar">
       <span style="font-size:12px;font-weight:700;color:#334155;">Select Report Date:</span>
@@ -411,7 +457,7 @@
     </div>
   </div>
 
-  <!-- ENTRY FORM VIEW -->
+  <!-- 2. DAILY ENTRY FORM VIEW -->
   <div id="viewEntry" class="card" style="display:none;">
     <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;border-bottom:1px solid #e2e8f0;padding-bottom:10px;">
       <div>
@@ -497,10 +543,107 @@
       </div>
     </div>
   </div>
+
+  <!-- 3. SURVEY TEAM INFORMATION & SECTOR-WISE REPORT VIEW -->
+  <div id="viewTeams" class="card" style="display:none;">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;border-bottom:1px solid #e2e8f0;padding-bottom:10px;margin-bottom:14px;">
+      <div>
+        <h2 style="font-size:16px;color:var(--primary);">👥 Survey Team Information & Sector-Wise Report</h2>
+        <p style="font-size:12px;color:var(--muted);">Sector-wise survey teams ka record jodein aur Village Name, Team Member, Mobile Number aur Total House Survey ki report dekhein.</p>
+      </div>
+      <button class="btn btn-primary no-print" onclick="toggleTeamForm(true)">➕ Add New Survey Team</button>
+    </div>
+
+    <!-- Add / Edit Survey Team Form -->
+    <div id="teamFormBox" class="no-print" style="background:#f8fafc;border:1px solid #cbd5e1;border-radius:8px;padding:14px;margin-bottom:16px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+        <strong id="teamFormTitle" style="font-size:14px;color:var(--primary);">➕ Add Survey Team Details</strong>
+        <button id="cancelTeamEditBtn" class="btn btn-outline btn-sm" style="display:none;" onclick="resetTeamForm()">✖ Cancel Edit</button>
+      </div>
+      <input type="hidden" id="editTeamId" value="" />
+      <div class="form-grid">
+        <div class="field">
+          <label>Sector (SDH / CHC / PHC) *</label>
+          <select id="t_sector"></select>
+        </div>
+        <div class="field">
+          <label>Sub-Sector / Sector Name (Optional)</label>
+          <input type="text" id="t_sub_sector" placeholder="e.g. Sector-1 / Sub-Center Talawali" />
+        </div>
+        <div class="field">
+          <label>Village Name *</label>
+          <input type="text" id="t_village" placeholder="Gaon ka naam likhein" />
+        </div>
+        <div class="field">
+          <label>Team Member *</label>
+          <input type="text" id="t_member" placeholder="e.g. Sunita Bai (ASHA), Ramesh (MPW)" />
+        </div>
+        <div class="field">
+          <label>Mobile Number *</label>
+          <input type="tel" maxlength="10" id="t_mobile" placeholder="10-digit Mobile No." oninput="this.value=this.value.replace(/[^0-9]/g,'')" />
+        </div>
+        <div class="field">
+          <label>Total House Survey *</label>
+          <input type="number" min="0" id="t_houses" value="0" />
+        </div>
+      </div>
+      <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="btn btn-primary" id="saveTeamBtn" onclick="saveSurveyTeam()">💾 Save Team Info</button>
+        <button class="btn btn-outline" type="button" onclick="resetTeamForm()">Clear</button>
+      </div>
+    </div>
+
+    <!-- Summary Cards -->
+    <div class="summary-strip" id="teamSummaryStrip"></div>
+
+    <!-- Filter & Search Bar -->
+    <div class="date-bar no-print" style="background:#f8fafc;padding:10px;border-radius:8px;border:1px solid #e2e8f0;">
+      <span style="font-size:12px;font-weight:700;color:#334155;">Filter Sector:</span>
+      <select id="filterSector" class="date-input" onchange="renderTeamReport()"></select>
+      <input type="text" id="searchTeamInput" class="date-input" style="min-width:240px;" placeholder="🔍 Search Village, Team Member, Mobile..." oninput="renderTeamReport()" />
+    </div>
+
+    <!-- Official Print Header for Team Report -->
+    <div class="report-official-header">
+      <h2>LCDC SURVEY TEAM & SECTOR-WISE HOUSE SURVEY REPORT</h2>
+      <h3>BLOCK DAG, DISTRICT JHALAWAR (RAJASTHAN)</h3>
+    </div>
+    <div class="meta-strip">
+      <span>District: JHALAWAR</span>
+      <span>Block: DAG</span>
+      <span id="teamSectorLabel">Sector: All Sectors</span>
+      <span id="teamReportDateLabel">Report Date: --</span>
+    </div>
+
+    <!-- Sector-Wise Report Table -->
+    <div class="table-wrap">
+      <table class="team-tbl" id="teamReportTable">
+        <thead>
+          <tr>
+            <th class="center-cell" style="width:55px;">S. No</th>
+            <th>Sector / Sub-Sector</th>
+            <th>Village Name</th>
+            <th>Team Member</th>
+            <th>Mobile Number</th>
+            <th class="num-cell">Total House Survey</th>
+            <th class="center-cell no-print" style="width:125px;">Action</th>
+          </tr>
+        </thead>
+        <tbody id="teamReportBody"></tbody>
+        <tfoot id="teamReportFoot"></tfoot>
+      </table>
+    </div>
+
+    <div class="print-signatures">
+      <div>Prepared By (Data Manager / Operator)<br>Block Dag, Jhalawar</div>
+      <div>Verified By (Nodal Officer - LCDC)<br>Block Dag, Jhalawar</div>
+      <div>Block Chief Medical Officer (BCMO)<br>Block Dag, Dist. Jhalawar</div>
+    </div>
+  </div>
 </div>
 
 <div class="footer">
-  LCDC Daily Reporting System (Form MR3 / Annexure-XV) • Block Dag, District Jhalawar • Powered by Ashish
+  LCDC Daily Reporting & Survey Team System • Block Dag, District Jhalawar • Powered by Supabase Live Cloud
 </div>
 
 <script>
@@ -540,7 +683,6 @@
     { report_date: "2026-12-10", facility_id: 7, facility_name: "PHC Unhel Nageshwar", teams: 22, houses_visited: 400, l_houses: 400, x_houses: 0, persons_l: 1662, x_converted_l: 0, persons_x: 0, x_left: 0, l_checked_sup: 28, unexamined_sup: 0, suspects: 0 }
   ];
 
-  // Get exact YYYY-MM-DD in India Standard Time (Asia/Kolkata)
   function getISTDateString(dateObj = new Date()) {
     return new Intl.DateTimeFormat("en-CA", {
       timeZone: "Asia/Kolkata",
@@ -552,7 +694,10 @@
 
   let TODAY_IST = getISTDateString();
   let allRecords = [];
+  let allTeams = [];
   let selectedDate = TODAY_IST;
+  let activeTab = "report";
+  let isSyncing = false;
 
   function formatDisplayDate(iso) {
     if (!iso) return "";
@@ -564,9 +709,18 @@
     return Boolean(isoDate && isoDate > TODAY_IST);
   }
 
+  function escapeHtml(str) {
+    return String(str ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
   function applyDateValidationLimits() {
     document.getElementById("todayTopBadge").textContent = `📅 Today (IST): ${formatDisplayDate(TODAY_IST)}`;
     document.getElementById("todayEntryBadge").textContent = `Aaj ki Date: ${formatDisplayDate(TODAY_IST)} (Max Allowed)`;
+    document.getElementById("teamReportDateLabel").textContent = `Report Date: ${formatDisplayDate(TODAY_IST)}`;
     const entryInput = document.getElementById("entryDate");
     entryInput.max = TODAY_IST;
     if (entryInput.value && isFutureDate(entryInput.value)) {
@@ -574,7 +728,6 @@
     }
   }
 
-  // Sync TODAY_IST with Supabase server response clock (prevents device clock tampering)
   async function syncServerTodayIST() {
     try {
       const res = await fetch(`${SUPABASE_URL}/rest/v1/`, {
@@ -601,39 +754,95 @@
     document.getElementById("banner").className = "alert-banner";
   }
 
-  async function loadFromSupabase() {
-    await syncServerTodayIST();
+  async function manualRefresh() {
+    await loadFromSupabase(true);
+  }
+
+  async function loadFromSupabase(isManual = false) {
+    if (isSyncing) return;
+    isSyncing = true;
+
     const statusEl = document.getElementById("dbStatus");
-    statusEl.className = "status-pill";
-    statusEl.textContent = "⏳ Syncing...";
+    const refreshBtn = document.getElementById("refreshBtn");
 
-    const { data, error } = await db
-      .from("lcdc_daily_reports")
-      .select("*")
-      .order("report_date", { ascending: true })
-      .order("facility_id", { ascending: true });
-
-    if (error) {
-      statusEl.className = "status-pill err";
-      statusEl.textContent = "🔴 Supabase Error";
-      showBanner(`Database Error: ${error.message} (Supabase SQL Editor mein lcdc_daily_reports table banayein)`, "warn");
-      return;
+    if (statusEl) {
+      statusEl.className = "status-pill";
+      statusEl.textContent = "⏳ Syncing...";
+    }
+    if (refreshBtn && isManual) {
+      refreshBtn.disabled = true;
+      refreshBtn.textContent = "⏳ Syncing...";
     }
 
-    allRecords = data || [];
-    statusEl.className = "status-pill ok";
-    statusEl.textContent = `🟢 Supabase Live (${allRecords.length} rows)`;
+    try {
+      await syncServerTodayIST();
 
-    if (allRecords.length === 0) {
-      showBanner(
-        "Supabase table abhi khali hai. Kya aap 09.12.2026 aur 10.12.2026 ka purana Excel data upload karna chahte hain?",
-        "warn",
-        `<button class="btn btn-warn" onclick="seedInitialData()">⬆️ Upload Initial Data</button>`
-      );
+      const [repRes, teamRes] = await Promise.all([
+        db.from("lcdc_daily_reports")
+          .select("*")
+          .order("report_date", { ascending: true })
+          .order("facility_id", { ascending: true }),
+        db.from("lcdc_survey_teams")
+          .select("*")
+          .order("sector_id", { ascending: true })
+          .order("village_name", { ascending: true })
+          .order("id", { ascending: true })
+      ]);
+
+      if (repRes.error) {
+        if (statusEl) {
+          statusEl.className = "status-pill err";
+          statusEl.textContent = "🔴 Supabase Error";
+        }
+        showBanner(`Database Error: ${repRes.error.message}`, "warn");
+        return;
+      }
+
+      allRecords = repRes.data || [];
+
+      if (teamRes.error) {
+        allTeams = [];
+        if (activeTab === "teams") {
+          showBanner(`Survey Team Table Error: ${teamRes.error.message} (Supabase SQL Editor mein lcdc_survey_teams table banayein)`, "warn");
+        }
+      } else {
+        allTeams = teamRes.data || [];
+      }
+
+      if (statusEl) {
+        statusEl.className = "status-pill ok";
+        statusEl.textContent = `🟢 Supabase Live`;
+      }
+
+      if (allRecords.length === 0 && activeTab === "report") {
+        showBanner(
+          "Supabase table abhi khali hai. Kya aap 09.12.2026 aur 10.12.2026 ka purana Excel data upload karna chahte hain?",
+          "warn",
+          `<button class="btn btn-warn" onclick="seedInitialData()">⬆️ Upload Initial Data</button>`
+        );
+      } else if (isManual) {
+        showBanner(`✅ Data Refresh ho gaya! (Reports: ${allRecords.length}, Survey Teams: ${allTeams.length})`, "ok");
+      }
+
+      renderDateBar();
+      renderReportTable();
+      renderTeamReport();
+
+      if (activeTab === "entry") {
+        populateEntryForm();
+      }
+    } finally {
+      isSyncing = false;
+      if (refreshBtn) {
+        refreshBtn.disabled = false;
+        refreshBtn.textContent = isManual ? "✅ Updated" : "↻ Refresh";
+        if (isManual) {
+          setTimeout(() => {
+            refreshBtn.textContent = "↻ Refresh";
+          }, 1500);
+        }
+      }
     }
-
-    renderDateBar();
-    renderReportTable();
   }
 
   async function seedInitialData() {
@@ -827,16 +1036,21 @@
   }
 
   function switchTab(tab) {
+    activeTab = tab;
     document.getElementById("viewReport").style.display = tab === "report" ? "block" : "none";
     document.getElementById("viewEntry").style.display = tab === "entry" ? "block" : "none";
+    document.getElementById("viewTeams").style.display = tab === "teams" ? "block" : "none";
+
     document.getElementById("tabReportBtn").classList.toggle("active", tab === "report");
     document.getElementById("tabEntryBtn").classList.toggle("active", tab === "entry");
+    document.getElementById("tabTeamsBtn").classList.toggle("active", tab === "teams");
 
     if (tab === "entry") {
       applyDateValidationLimits();
-      // If user was viewing a future date in report, force entry date to TODAY_IST
       document.getElementById("entryDate").value = isFutureDate(selectedDate) ? TODAY_IST : selectedDate;
       populateEntryForm();
+    } else if (tab === "teams") {
+      renderTeamReport();
     }
   }
 
@@ -857,7 +1071,6 @@
     const entryInput = document.getElementById("entryDate");
     let d = entryInput.value;
 
-    // Strict Future-Date Check on Date Change
     if (isFutureDate(d)) {
       showBanner(
         `⛔ Future Date Blocked: Aaj ${formatDisplayDate(TODAY_IST)} hai. Aap agle din (${formatDisplayDate(d)}) ki entry ek din pehle nahi kar sakte!`,
@@ -898,7 +1111,6 @@
   }
 
   async function saveEntry(goNext) {
-    // Re-verify IST date before saving
     await syncServerTodayIST();
 
     const report_date = document.getElementById("entryDate").value;
@@ -910,13 +1122,12 @@
       return;
     }
 
-    // Hard Validation Guard against Future Date
     if (isFutureDate(report_date)) {
       showBanner(
         `⛔ Advance Entry Blocked: Aaj ${formatDisplayDate(TODAY_IST)} hai — aap ${formatDisplayDate(report_date)} ki entry nahi kar sakte!`,
         "warn"
       );
-      alert(`Advance Entry Allowed Nahi Hai!\n\nAaj ki Date: ${formatDisplayDate(TODAY_IST)}\nChuni gayi Date: ${formatDisplayDate(report_date)}\n\nAgle din ki entry ek din pehle nahi kar sakte.`);
+      alert(`Advance Entry Allowed Nahi Hai!\n\nAaj ki Date: ${formatDisplayDate(TODAY_IST)}\nChuni gayi Date: ${formatDisplayDate(report_date)}`);
       document.getElementById("entryDate").value = TODAY_IST;
       populateEntryForm();
       return;
@@ -970,7 +1181,240 @@
     }
   }
 
-  function exportCSV() {
+  // ==========================================
+  // SURVEY TEAM INFORMATION & SECTOR REPORT
+  // ==========================================
+  function toggleTeamForm(scrollFocus = false) {
+    const box = document.getElementById("teamFormBox");
+    box.style.display = "block";
+    if (scrollFocus) {
+      resetTeamForm();
+      document.getElementById("t_village").focus();
+    }
+  }
+
+  function resetTeamForm() {
+    document.getElementById("editTeamId").value = "";
+    document.getElementById("teamFormTitle").textContent = "➕ Add Survey Team Details";
+    document.getElementById("saveTeamBtn").textContent = "💾 Save Team Info";
+    document.getElementById("cancelTeamEditBtn").style.display = "none";
+    document.getElementById("t_sub_sector").value = "";
+    document.getElementById("t_village").value = "";
+    document.getElementById("t_member").value = "";
+    document.getElementById("t_mobile").value = "";
+    document.getElementById("t_houses").value = 0;
+  }
+
+  function editSurveyTeam(id) {
+    const item = allTeams.find(t => t.id === id);
+    if (!item) return;
+    document.getElementById("editTeamId").value = item.id;
+    document.getElementById("t_sector").value = String(item.sector_id);
+    document.getElementById("t_sub_sector").value = item.sub_sector || "";
+    document.getElementById("t_village").value = item.village_name || "";
+    document.getElementById("t_member").value = item.team_member || "";
+    document.getElementById("t_mobile").value = item.mobile_number || "";
+    document.getElementById("t_houses").value = item.total_house_survey || 0;
+
+    document.getElementById("teamFormTitle").textContent = `✏️ Edit Survey Team (ID #${item.id})`;
+    document.getElementById("saveTeamBtn").textContent = "💾 Update Team Info";
+    document.getElementById("cancelTeamEditBtn").style.display = "inline-flex";
+    document.getElementById("teamFormBox").scrollIntoView({ behavior: "smooth" });
+  }
+
+  async function saveSurveyTeam() {
+    const editId = document.getElementById("editTeamId").value;
+    const sector_id = Number(document.getElementById("t_sector").value);
+    const secObj = FACILITIES.find(f => f.id === sector_id);
+    const sub_sector = document.getElementById("t_sub_sector").value.trim();
+    const village_name = document.getElementById("t_village").value.trim();
+    const team_member = document.getElementById("t_member").value.trim();
+    const mobile_number = document.getElementById("t_mobile").value.trim();
+    const total_house_survey = Number(document.getElementById("t_houses").value) || 0;
+
+    if (!secObj || !village_name || !team_member || !mobile_number) {
+      alert("Kripya Sector, Village Name, Team Member aur Mobile Number zaroor bharein.");
+      return;
+    }
+    if (!/^[6-9]\d{9}$/.test(mobile_number)) {
+      alert("Kripya sahi 10-digit Indian Mobile Number daalein.");
+      return;
+    }
+
+    const payload = {
+      sector_id,
+      sector_name: secObj.name,
+      sub_sector,
+      village_name,
+      team_member,
+      mobile_number,
+      total_house_survey,
+      updated_at: new Date().toISOString()
+    };
+
+    const btn = document.getElementById("saveTeamBtn");
+    const origText = btn.textContent;
+    btn.disabled = true;
+    btn.textContent = "⏳ Saving...";
+
+    let res;
+    if (editId) {
+      res = await db.from("lcdc_survey_teams").update(payload).eq("id", Number(editId));
+    } else {
+      res = await db.from("lcdc_survey_teams").insert(payload);
+    }
+
+    btn.disabled = false;
+    btn.textContent = origText;
+
+    if (res.error) {
+      alert("Survey Team Save Error: " + res.error.message + "\n\n(Check karein ki Supabase SQL Editor mein lcdc_survey_teams table bana hua hai)");
+      return;
+    }
+
+    resetTeamForm();
+    await loadFromSupabase();
+    showBanner(`✅ ${village_name} (${secObj.name}) ki survey team details save ho gayi!`, "ok");
+  }
+
+  async function deleteSurveyTeam(id, villageName) {
+    if (!confirm(`Kya aap "${villageName}" ki is survey team entry ko delete karna chahte hain?`)) return;
+    const { error } = await db.from("lcdc_survey_teams").delete().eq("id", id);
+    if (error) {
+      alert("Delete Error: " + error.message);
+      return;
+    }
+    await loadFromSupabase();
+    showBanner(`🗑️ "${villageName}" ki survey team entry delete kar di gayi.`, "warn");
+  }
+
+  function getFilteredTeams() {
+    const secFilter = document.getElementById("filterSector")?.value || "ALL";
+    const q = (document.getElementById("searchTeamInput")?.value || "").trim().toLowerCase();
+
+    return allTeams.filter(t => {
+      if (secFilter !== "ALL" && String(t.sector_id) !== secFilter) return false;
+      if (q) {
+        const hay = `${t.sector_name} ${t.sub_sector || ""} ${t.village_name} ${t.team_member} ${t.mobile_number}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+  }
+
+  function renderTeamReport() {
+    const filtered = getFilteredTeams();
+    const secFilter = document.getElementById("filterSector")?.value || "ALL";
+    const tbody = document.getElementById("teamReportBody");
+    const tfoot = document.getElementById("teamReportFoot");
+
+    const activeSecObj = FACILITIES.find(f => String(f.id) === secFilter);
+    document.getElementById("teamSectorLabel").textContent =
+      `Sector: ${activeSecObj ? activeSecObj.name : "All Sectors (Block Dag)"}`;
+
+    const uniqueVillages = new Set(filtered.map(t => t.village_name.trim().toLowerCase()));
+    const uniqueSectors = new Set(filtered.map(t => t.sector_id));
+    const grandTotalHouses = filtered.reduce((sum, t) => sum + (Number(t.total_house_survey) || 0), 0);
+
+    document.getElementById("teamSummaryStrip").innerHTML = `
+      <div class="stat-box">
+        <div class="stat-label">Total Survey Teams</div>
+        <div class="stat-val">${filtered.length}</div>
+        <div class="stat-sub">Active Sectors: ${uniqueSectors.size} / 7</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">Villages Covered</div>
+        <div class="stat-val">${uniqueVillages.size}</div>
+        <div class="stat-sub">Unique Villages</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">Total House Survey</div>
+        <div class="stat-val">${grandTotalHouses.toLocaleString()}</div>
+        <div class="stat-sub">All Surveyed Houses</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">Avg Houses / Team</div>
+        <div class="stat-val">${filtered.length ? Math.round(grandTotalHouses / filtered.length) : 0}</div>
+        <div class="stat-sub">Block Dag Average</div>
+      </div>
+    `;
+
+    if (filtered.length === 0) {
+      tbody.innerHTML = `<tr><td colspan="7" class="center-cell" style="padding:20px;color:#64748b;">Abhi koi Survey Team record nahi mila. Upar form se team details add karein.</td></tr>`;
+      tfoot.innerHTML = "";
+      return;
+    }
+
+    let html = "";
+    let globalSerial = 1;
+
+    FACILITIES.forEach(fac => {
+      const secTeams = filtered.filter(t => t.sector_id === fac.id);
+      if (secTeams.length === 0) return;
+
+      const secHouses = secTeams.reduce((s, t) => s + (Number(t.total_house_survey) || 0), 0);
+      const secVillages = new Set(secTeams.map(t => t.village_name.trim().toLowerCase())).size;
+
+      // Sector Group Header
+      html += `
+        <tr class="sector-hdr-row">
+          <td colspan="7">🏥 SECTOR ${fac.id}: ${escapeHtml(fac.name)} &nbsp;|&nbsp; Teams: ${secTeams.length} &nbsp;|&nbsp; Villages: ${secVillages} &nbsp;|&nbsp; Total House Survey: ${secHouses.toLocaleString()}</td>
+        </tr>
+      `;
+
+      secTeams.forEach(t => {
+        const sectorDisplay = t.sub_sector
+          ? `${escapeHtml(t.sector_name)} <span style="color:#475569;font-size:11px;">(${escapeHtml(t.sub_sector)})</span>`
+          : escapeHtml(t.sector_name);
+
+        html += `
+          <tr>
+            <td class="center-cell">${globalSerial++}</td>
+            <td>${sectorDisplay}</td>
+            <td><strong>${escapeHtml(t.village_name)}</strong></td>
+            <td>${escapeHtml(t.team_member)}</td>
+            <td><a class="tel-link" href="tel:${escapeHtml(t.mobile_number)}">📞 ${escapeHtml(t.mobile_number)}</a></td>
+            <td class="num-cell"><strong>${(Number(t.total_house_survey) || 0).toLocaleString()}</strong></td>
+            <td class="center-cell no-print">
+              <button class="btn btn-outline btn-sm" onclick="editSurveyTeam(${t.id})">✏️</button>
+              <button class="btn btn-danger" onclick="deleteSurveyTeam(${t.id}, '${escapeHtml(t.village_name).replace(/'/g, "\\'")}')">🗑️</button>
+            </td>
+          </tr>
+        `;
+      });
+
+      // Sector Sub-total Row
+      html += `
+        <tr class="sector-sub-row">
+          <td colspan="5" style="text-align:right;">Sub-Total (${escapeHtml(fac.name)} — ${secTeams.length} Teams, ${secVillages} Villages):</td>
+          <td class="num-cell">${secHouses.toLocaleString()}</td>
+          <td class="no-print"></td>
+        </tr>
+      `;
+    });
+
+    tbody.innerHTML = html;
+    tfoot.innerHTML = `
+      <tr>
+        <td colspan="5" style="text-align:right;">BLOCK DAG GRAND TOTAL (${filtered.length} Teams, ${uniqueVillages.size} Villages):</td>
+        <td class="num-cell">${grandTotalHouses.toLocaleString()}</td>
+        <td class="no-print"></td>
+      </tr>
+    `;
+  }
+
+  // ==========================================
+  // EXPORT CSV & WHATSAPP (ACTIVE TAB AWARE)
+  // ==========================================
+  function exportActiveCSV() {
+    if (activeTab === "teams") {
+      exportTeamsCSV();
+    } else {
+      exportMR3CSV();
+    }
+  }
+
+  function exportMR3CSV() {
     const rows = computeRowsForDate(selectedDate);
     const headers = [
       "S.No", "Name of SDH/CHC/PHC", "Search Teams",
@@ -1012,7 +1456,38 @@
     a.click();
   }
 
-  function copyWhatsApp() {
+  function exportTeamsCSV() {
+    const filtered = getFilteredTeams();
+    const headers = ["S.No", "Sector", "Sub-Sector", "Village Name", "Team Member", "Mobile Number", "Total House Survey"];
+    const csvLines = [headers.join(",")];
+    filtered.forEach((t, idx) => {
+      csvLines.push([
+        idx + 1,
+        `"${(t.sector_name || "").replace(/"/g, '""')}"`,
+        `"${(t.sub_sector || "").replace(/"/g, '""')}"`,
+        `"${(t.village_name || "").replace(/"/g, '""')}"`,
+        `"${(t.team_member || "").replace(/"/g, '""')}"`,
+        `"${t.mobile_number || ""}"`,
+        Number(t.total_house_survey) || 0
+      ].join(","));
+    });
+
+    const blob = new Blob([csvLines.join("\n")], { type: "text/csv;charset=utf-8;" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = `LCDC_Sector_Survey_Teams_Block_Dag_${formatDisplayDate(TODAY_IST)}.csv`;
+    a.click();
+  }
+
+  function copyActiveWhatsApp() {
+    if (activeTab === "teams") {
+      copyTeamsWhatsApp();
+    } else {
+      copyMR3WhatsApp();
+    }
+  }
+
+  function copyMR3WhatsApp() {
     const rows = computeRowsForDate(selectedDate);
     let tHouses = 0, cHouses = 0, tExam = 0, cExam = 0, tSusp = 0, cSusp = 0;
     const lines = rows.map(r => {
@@ -1025,102 +1500,42 @@
     const msg = `*LCDC Daily Report - Block Dag (Dist. Jhalawar)*\n*Date:* ${formatDisplayDate(selectedDate)} (Form MR3)\n\n${lines.join("\n")}\n\n*BLOCK TOTAL:*\n• Houses Visited: ${tHouses} (Cum: ${cHouses})\n• Persons Examined: ${tExam} (Cum: ${cExam})\n• Suspects Identified: ${tSusp} (Cum: ${cSusp})`;
 
     navigator.clipboard.writeText(msg).then(() => {
-      showBanner("📲 WhatsApp Summary clipboard par copy ho gaya hai — ab WhatsApp group mein Paste karein!", "ok");
+      showBanner("📲 Form MR3 WhatsApp Summary clipboard par copy ho gaya hai!", "ok");
     });
   }
 
-  // Realtime Auto-Sync across all PHCs
-  db.channel("lcdc-realtime")
+  function copyTeamsWhatsApp() {
+    const filtered = getFilteredTeams();
+    let totalHouses = 0;
+    const secLines = [];
+
+    FACILITIES.forEach(fac => {
+      const secTeams = filtered.filter(t => t.sector_id === fac.id);
+      if (secTeams.length === 0) return;
+      const secHouses = secTeams.reduce((s, t) => s + (Number(t.total_house_survey) || 0), 0);
+      totalHouses += secHouses;
+      secLines.push(`*${fac.id}. ${fac.name}* (Teams: ${secTeams.length} | Houses: ${secHouses})`);
+      secTeams.forEach(t => {
+        secLines.push(`   • ${t.village_name}: ${t.team_member} (${t.mobile_number}) — Houses: ${t.total_house_survey}`);
+      });
+    });
+
+    const msg = `*LCDC Sector-Wise Survey Team Report — Block Dag*\n*Date:* ${formatDisplayDate(TODAY_IST)}\n\n${secLines.join("\n")}\n\n*GRAND TOTAL:* ${filtered.length} Teams | ${totalHouses} Houses Surveyed`;
+
+    navigator.clipboard.writeText(msg).then(() => {
+      showBanner("📲 Sector-Wise Survey Team Summary WhatsApp ke liye copy ho gaya hai!", "ok");
+    });
+  }
+
+  // Realtime Auto-Sync for both Daily Reports & Survey Teams
+  db.channel("lcdc-realtime-all")
     .on("postgres_changes", { event: "*", schema: "public", table: "lcdc_daily_reports" }, () => {
-      loadFromSupabase();
+      loadFromSupabase(false);
+    })
+    .on("postgres_changes", { event: "*", schema: "public", table: "lcdc_survey_teams" }, () => {
+      loadFromSupabase(false);
     })
     .subscribe();
-
-  // Initialize Dropdown, Date Limits & Load Data
-  window.addEventListener("DOMContentLoaded", async () => {
-    const sel = document.getElementById("entryFacility");
-    sel.innerHTML = FACILITIES.map(f => `<option value="${f.id}">${f.id}. ${f.name}</option>`).join("");
-    applyDateValidationLimits();
-    await loadFromSupabase();
-  });
-  let isSyncing = false;
-
-  async function manualRefresh() {
-    await loadFromSupabase(true);
-  }
-
-  async function loadFromSupabase(isManual = false) {
-    if (isSyncing) return;
-    isSyncing = true;
-
-    const statusEl = document.getElementById("dbStatus");
-    const refreshBtn = document.getElementById("refreshBtn");
-
-    if (statusEl) {
-      statusEl.className = "status-pill";
-      statusEl.textContent = "⏳ Syncing...";
-    }
-    if (refreshBtn && isManual) {
-      refreshBtn.disabled = true;
-      refreshBtn.textContent = "⏳ Syncing...";
-    }
-
-    try {
-      await syncServerTodayIST();
-
-      const { data, error } = await db
-        .from("lcdc_daily_reports")
-        .select("*")
-        .order("report_date", { ascending: true })
-        .order("facility_id", { ascending: true });
-
-      if (error) {
-        if (statusEl) {
-          statusEl.className = "status-pill err";
-          statusEl.textContent = "🔴 Supabase Error";
-        }
-        showBanner(`Database Error: ${error.message}`, "warn");
-        return;
-      }
-
-      allRecords = data || [];
-
-      if (statusEl) {
-        statusEl.className = "status-pill ok";
-        statusEl.textContent = `🟢 Supabase Live (${allRecords.length} rows)`;
-      }
-
-      if (allRecords.length === 0) {
-        showBanner(
-          "Supabase table abhi khali hai. Kya aap 09.12.2026 aur 10.12.2026 ka purana Excel data upload karna chahte hain?",
-          "warn",
-          `<button class="btn btn-warn" onclick="seedInitialData()">⬆️ Upload Initial Data</button>`
-        );
-      } else if (isManual) {
-        showBanner(`✅ Data Refresh ho gaya! (Total ${allRecords.length} entries synced)`, "ok");
-      }
-
-      renderDateBar();
-      renderReportTable();
-
-      // Agar Entry Form khula hai toh uska data bhi refresh karein
-      const entryView = document.getElementById("viewEntry");
-      if (entryView && entryView.style.display !== "none") {
-        populateEntryForm();
-      }
-    } finally {
-      isSyncing = false;
-      if (refreshBtn) {
-        refreshBtn.disabled = false;
-        refreshBtn.textContent = isManual ? "✅ Updated" : "↻ Refresh";
-        if (isManual) {
-          setTimeout(() => {
-            refreshBtn.textContent = "↻ Refresh";
-          }, 1500);
-        }
-      }
-    }
-  }
 
   // Background silent refresh every 5 minutes (300,000 ms)
   const AUTO_REFRESH_MS = 5 * 60 * 1000; // 300000 ms = 5 Minutes
@@ -1129,6 +1544,17 @@
       loadFromSupabase(false);
     }
   }, AUTO_REFRESH_MS);
+
+  // Initialize Dropdowns, Date Limits & Load Data
+  window.addEventListener("DOMContentLoaded", async () => {
+    const facOptions = FACILITIES.map(f => `<option value="${f.id}">${f.id}. ${f.name}</option>`).join("");
+    document.getElementById("entryFacility").innerHTML = facOptions;
+    document.getElementById("t_sector").innerHTML = facOptions;
+    document.getElementById("filterSector").innerHTML = `<option value="ALL">All Sectors (Block Dag)</option>` + facOptions;
+
+    applyDateValidationLimits();
+    await loadFromSupabase(false);
+  });
 </script>
 </body>
 </html>
