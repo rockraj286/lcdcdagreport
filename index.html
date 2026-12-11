@@ -1122,10 +1122,13 @@
     }
   }
 
-  // Har 15 second mein background mein silent auto-refresh
+  // Background silent refresh every 5 minutes (300,000 ms)
+  const AUTO_REFRESH_MS = 5 * 60 * 1000; // 300000 ms = 5 Minutes
   setInterval(() => {
-    loadFromSupabase(false);
-  }, 15000);
+    if (!document.hidden) {
+      loadFromSupabase(false);
+    }
+  }, AUTO_REFRESH_MS);
 </script>
 </body>
 </html>
