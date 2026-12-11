@@ -17,6 +17,8 @@
       --muted: #475569;
       --warn-bg: #fef3c7;
       --warn-text: #92400e;
+      --err-bg: #fee2e2;
+      --err-text: #991b1b;
       --ok-bg: #dcfce7;
       --ok-text: #166534;
     }
@@ -265,17 +267,50 @@
     }
     .field { display: flex; flex-direction: column; gap: 4px; }
     .field label { font-size: 12px; font-weight: 600; color: #334155; }
+    .req-star { color: #dc2626; font-weight: 800; margin-left: 2px; }
     .field input, .field select {
       padding: 9px 10px;
-      border: 1px solid var(--border);
+      border: 1.5px solid var(--border);
       border-radius: 7px;
       font-size: 14px;
-      font-weight: 600;
+      font-weight: 700;
+      transition: 0.15s;
     }
     .field input:focus, .field select:focus {
       outline: none;
       border-color: var(--primary);
       box-shadow: 0 0 0 3px rgba(15,76,129,0.12);
+    }
+    .field input.input-error {
+      border-color: #dc2626 !important;
+      background-color: #fef2f2 !important;
+      box-shadow: 0 0 0 3px rgba(220,38,38,0.15) !important;
+    }
+
+    .validation-box {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      font-size: 12.5px;
+    }
+    .validation-box.has-err {
+      background: var(--err-bg);
+      border-color: #fca5a5;
+      color: var(--err-text);
+    }
+    .validation-box.all-ok {
+      background: var(--ok-bg);
+      border-color: #86efac;
+      color: var(--ok-text);
+    }
+    .val-rule {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 4px 0;
+      font-weight: 600;
     }
 
     .today-badge {
@@ -294,7 +329,7 @@
       border: 1px solid #bfdbfe;
       border-radius: 8px;
       padding: 12px 16px;
-      margin-top: 16px;
+      margin-top: 14px;
       display: flex;
       flex-wrap: wrap;
       gap: 20px;
@@ -312,6 +347,7 @@
     }
     .alert-banner.show { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
     .alert-banner.warn { background: var(--warn-bg); color: var(--warn-text); border: 1px solid #fcd34d; }
+    .alert-banner.err { background: var(--err-bg); color: var(--err-text); border: 1px solid #fca5a5; }
     .alert-banner.ok { background: var(--ok-bg); color: var(--ok-text); border: 1px solid #86efac; }
 
     .report-official-header {
@@ -466,8 +502,8 @@
   <div id="viewEntry" class="card" style="display:none;">
     <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;border-bottom:1px solid #e2e8f0;padding-bottom:10px;">
       <div>
-        <h2 style="font-size:16px;color:var(--primary);">Daily Facility Entry Form (Only Today Editable)</h2>
-        <p style="font-size:12px;color:var(--muted);">Jo date nikal chuki hai (Old Date) aur aane wali date dono locked hain — operator sirf aaj ki date mein entry kar sakta hai.</p>
+        <h2 style="font-size:16px;color:var(--primary);">Daily Facility Entry Form (All 11 Fields Mandatory)</h2>
+        <p style="font-size:12px;color:var(--muted);">Sabhi 11 columns (<span class="req-star">*</span>) bharna anivarya hai. Galat calculation par entry save nahi hogi.</p>
       </div>
       <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
         <span id="todayEntryBadge" class="today-badge">Aaj ki Date: --</span>
@@ -477,61 +513,64 @@
 
     <div class="form-grid" style="background:#f8fafc;padding:12px;border-radius:8px;border:1px solid #e2e8f0;">
       <div class="field">
-        <label>Reporting Date * (Locked to Today Only 🔒)</label>
-        <input type="date" id="entryDate" onchange="populateEntryForm()" oninput="populateEntryForm()" />
+        <label>Reporting Date <span class="req-star">*</span> (Locked to Today Only 🔒)</label>
+        <input type="date" id="entryDate" required onchange="populateEntryForm()" oninput="populateEntryForm()" />
       </div>
       <div class="field">
-        <label>Name of SDH / CHC / PHC *</label>
-        <select id="entryFacility" onchange="populateEntryForm()"></select>
+        <label>Name of SDH / CHC / PHC <span class="req-star">*</span></label>
+        <select id="entryFacility" required onchange="populateEntryForm()"></select>
       </div>
     </div>
 
-    <div class="form-grid">
+    <div class="form-grid" id="entryFieldsGrid">
       <div class="field">
-        <label>1. Total No. of Search Teams (Today)</label>
-        <input type="number" min="0" id="f_teams" value="0" oninput="updateLiveCalc()" />
+        <label>1. Total No. of Search Teams (Today) <span class="req-star">*</span></label>
+        <input type="number" min="1" step="1" id="f_teams" required oninput="onEntryFieldChange()" />
       </div>
       <div class="field">
-        <label>2. Total Houses Visited by Teams (Today)</label>
-        <input type="number" min="0" id="f_houses_visited" value="0" oninput="updateLiveCalc()" />
+        <label>2. Total Houses Visited by Teams (Today) <span class="req-star">*</span></label>
+        <input type="number" min="1" step="1" id="f_houses_visited" required oninput="onEntryFieldChange()" />
       </div>
       <div class="field">
-        <label>3. No. of 'L' Houses (Today)</label>
-        <input type="number" min="0" id="f_l_houses" value="0" oninput="updateLiveCalc()" />
+        <label>3. No. of 'L' Houses (Today) <span class="req-star">*</span></label>
+        <input type="number" min="0" step="1" id="f_l_houses" required oninput="onEntryFieldChange()" />
       </div>
       <div class="field">
-        <label>4. No. of 'X' Houses (Today)</label>
-        <input type="number" min="0" id="f_x_houses" value="0" oninput="updateLiveCalc()" />
+        <label>4. No. of 'X' Houses (Today) <span class="req-star">*</span></label>
+        <input type="number" min="0" step="1" id="f_x_houses" required oninput="onEntryFieldChange()" />
       </div>
       <div class="field">
-        <label>5. Persons Examined in 'L' Houses by Teams [1]</label>
-        <input type="number" min="0" id="f_persons_l" value="0" oninput="updateLiveCalc()" />
+        <label>5. Persons Examined in 'L' Houses by Teams [1] <span class="req-star">*</span></label>
+        <input type="number" min="1" step="1" id="f_persons_l" required oninput="onEntryFieldChange()" />
       </div>
       <div class="field">
-        <label>6. 'X' Houses Converted to 'L' by Teams</label>
-        <input type="number" min="0" id="f_x_converted_l" value="0" oninput="updateLiveCalc()" />
+        <label>6. 'X' Houses Converted to 'L' by Teams <span class="req-star">*</span></label>
+        <input type="number" min="0" step="1" id="f_x_converted_l" required oninput="onEntryFieldChange()" />
       </div>
       <div class="field">
-        <label>7. Persons Examined in 'X' Houses by Teams [2]</label>
-        <input type="number" min="0" id="f_persons_x" value="0" oninput="updateLiveCalc()" />
+        <label>7. Persons Examined in 'X' Houses by Teams [2] <span class="req-star">*</span></label>
+        <input type="number" min="0" step="1" id="f_persons_x" required oninput="onEntryFieldChange()" />
       </div>
       <div class="field">
-        <label>8. 'X' Houses Left at End of Day</label>
-        <input type="number" min="0" id="f_x_left" value="0" oninput="updateLiveCalc()" />
+        <label>8. 'X' Houses Left at End of Day <span class="req-star">*</span></label>
+        <input type="number" min="0" step="1" id="f_x_left" required oninput="onEntryFieldChange()" />
       </div>
       <div class="field">
-        <label>9. 'L' Houses Checked by Supervisor</label>
-        <input type="number" min="0" id="f_l_checked_sup" value="0" oninput="updateLiveCalc()" />
+        <label>9. 'L' Houses Checked by Supervisor <span class="req-star">*</span></label>
+        <input type="number" min="0" step="1" id="f_l_checked_sup" required oninput="onEntryFieldChange()" />
       </div>
       <div class="field">
-        <label>10. Unexamined Persons Examined by Sup. [3]</label>
-        <input type="number" min="0" id="f_unexamined_sup" value="0" oninput="updateLiveCalc()" />
+        <label>10. Unexamined Persons Examined by Sup. [3] <span class="req-star">*</span></label>
+        <input type="number" min="0" step="1" id="f_unexamined_sup" required oninput="onEntryFieldChange()" />
       </div>
       <div class="field">
-        <label>11. Suspects Identified (Today)</label>
-        <input type="number" min="0" id="f_suspects" value="0" oninput="updateLiveCalc()" />
+        <label>11. Suspects Identified (Today) <span class="req-star">*</span></label>
+        <input type="number" min="0" step="1" id="f_suspects" required oninput="onEntryFieldChange()" />
       </div>
     </div>
+
+    <!-- Live Validation Status Box -->
+    <div id="liveValidationBox" class="validation-box"></div>
 
     <div class="live-calc-bar">
       <div>
@@ -543,7 +582,7 @@
         <strong id="calcCumPersons" style="font-size:18px;color:var(--accent);margin-left:6px;">0</strong>
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;">
-        <button class="btn btn-primary" id="saveBtn" onclick="saveEntry(false)">💾 Save </button>
+        <button class="btn btn-primary" id="saveBtn" onclick="saveEntry(false)">💾 Save to Supabase</button>
         <button class="btn btn-teal" id="saveNextBtn" onclick="saveEntry(true)">💾 Save & Next Facility →</button>
       </div>
     </div>
@@ -568,7 +607,7 @@
       <input type="hidden" id="editTeamId" value="" />
       <div class="form-grid">
         <div class="field">
-          <label>Sector (SDH / CHC / PHC) *</label>
+          <label>Sector (SDH / CHC / PHC) <span class="req-star">*</span></label>
           <select id="t_sector"></select>
         </div>
         <div class="field">
@@ -576,19 +615,19 @@
           <input type="text" id="t_sub_sector" placeholder="e.g. Sector-1 / Sub-Center Talawali" />
         </div>
         <div class="field">
-          <label>Village Name *</label>
+          <label>Village Name <span class="req-star">*</span></label>
           <input type="text" id="t_village" placeholder="Gaon ka naam likhein" />
         </div>
         <div class="field">
-          <label>Team Member *</label>
+          <label>Team Member <span class="req-star">*</span></label>
           <input type="text" id="t_member" placeholder="e.g. Sunita Bai (ASHA), Ramesh (MPW)" />
         </div>
         <div class="field">
-          <label>Mobile Number *</label>
+          <label>Mobile Number <span class="req-star">*</span></label>
           <input type="tel" maxlength="10" id="t_mobile" placeholder="10-digit Mobile No." oninput="this.value=this.value.replace(/[^0-9]/g,'')" />
         </div>
         <div class="field">
-          <label>Total House Survey *</label>
+          <label>Total House Survey <span class="req-star">*</span></label>
           <input type="number" min="0" id="t_houses" value="0" />
         </div>
       </div>
@@ -667,6 +706,20 @@
     { id: 7, name: "PHC Unhel Nageshwar" }
   ];
 
+  const ENTRY_FIELD_DEFS = [
+    { key: "teams", label: "1. Total No. of Search Teams (Today)", min: 1 },
+    { key: "houses_visited", label: "2. Total Houses Visited by Teams (Today)", min: 1 },
+    { key: "l_houses", label: "3. No. of 'L' Houses (Today)", min: 0 },
+    { key: "x_houses", label: "4. No. of 'X' Houses (Today)", min: 0 },
+    { key: "persons_l", label: "5. Persons Examined in 'L' Houses by Teams [1]", min: 1 },
+    { key: "x_converted_l", label: "6. 'X' Houses Converted to 'L' by Teams", min: 0 },
+    { key: "persons_x", label: "7. Persons Examined in 'X' Houses by Teams [2]", min: 0 },
+    { key: "x_left", label: "8. 'X' Houses Left at End of Day", min: 0 },
+    { key: "l_checked_sup", label: "9. 'L' Houses Checked by Supervisor", min: 0 },
+    { key: "unexamined_sup", label: "10. Unexamined Persons Examined by Sup. [3]", min: 0 },
+    { key: "suspects", label: "11. Suspects Identified (Today)", min: 0 }
+  ];
+
   const DEFAULT_DATES = [
     "2026-12-09", "2026-12-10", "2026-12-11", "2026-12-12",
     "2026-12-13", "2026-12-14", "2026-12-15", "2026-12-16", "2026-12-17"
@@ -735,7 +788,6 @@
     document.getElementById("todayEntryBadge").textContent = `Aaj ki Date: ${formatDisplayDate(TODAY_IST)} (Only Today Editable)`;
     document.getElementById("teamReportDateLabel").textContent = `Report Date: ${formatDisplayDate(TODAY_IST)}`;
 
-    // Lock entryDate picker strictly to TODAY_IST (both min & max)
     const entryInput = document.getElementById("entryDate");
     entryInput.min = TODAY_IST;
     entryInput.max = TODAY_IST;
@@ -819,7 +871,7 @@
       if (teamRes.error) {
         allTeams = [];
         if (activeTab === "teams") {
-          showBanner(`Survey Team Table Error: ${teamRes.error.message} (Supabase SQL Editor mein lcdc_survey_teams table banayein)`, "warn");
+          showBanner(`Survey Team Table Error: ${teamRes.error.message}`, "warn");
         }
       } else {
         allTeams = teamRes.data || [];
@@ -869,7 +921,7 @@
       alert("Upload error: " + error.message);
       return;
     }
-    await loadFromSupabase();
+    await loadFromSupabase(false);
     showBanner("✅ 09.12.2026 aur 10.12.2026 ka data Supabase mein upload ho gaya!", "ok");
   }
 
@@ -881,7 +933,6 @@
 
     const pillsDiv = document.getElementById("datePills");
     pillsDiv.innerHTML = sortedDates.map(d => {
-      const locked = isLockedDate(d);
       const isToday = d === TODAY_IST;
       const pillClass = isToday ? "today-pill" : "locked-pill";
       const icon = isToday ? "✏️" : "🔒";
@@ -1084,7 +1135,6 @@
 
     if (tab === "entry") {
       applyDateValidationLimits();
-      // Always open Entry Form on TODAY_IST (past & future dates locked)
       document.getElementById("entryDate").value = TODAY_IST;
       populateEntryForm();
     } else if (tab === "teams") {
@@ -1135,13 +1185,133 @@
     const facId = Number(document.getElementById("entryFacility").value);
     const rec = allRecords.find(r => r.report_date === d && r.facility_id === facId);
 
-    const fields = [
-      "teams", "houses_visited", "l_houses", "x_houses", "persons_l",
-      "x_converted_l", "persons_x", "x_left", "l_checked_sup", "unexamined_sup", "suspects"
-    ];
-    fields.forEach(k => {
-      document.getElementById(`f_${k}`).value = rec ? (rec[k] ?? 0) : 0;
+    ENTRY_FIELD_DEFS.forEach(f => {
+      const el = document.getElementById(`f_${f.key}`);
+      // If existing record exists, load its values; if new entry, keep mandatory fields blank so operator must fill them (or 0 for optional-zero counts)
+      if (rec) {
+        el.value = rec[f.key] ?? 0;
+      } else {
+        el.value = f.min > 0 ? "" : "0";
+      }
     });
+
+    onEntryFieldChange();
+  }
+
+  function validateDailyEntryForm(highlightErrors = true) {
+    const errors = [];
+    const invalidIds = new Set();
+    const values = {};
+
+    // Clear previous error borders
+    ENTRY_FIELD_DEFS.forEach(f => {
+      document.getElementById(`f_${f.key}`).classList.remove("input-error");
+    });
+
+    // 1. Mandatory & Non-Negative Check on All 11 Fields
+    ENTRY_FIELD_DEFS.forEach(f => {
+      const el = document.getElementById(`f_${f.key}`);
+      const raw = el.value.trim();
+
+      if (raw === "") {
+        errors.push(`"${f.label}" bharna anivarya (Mandatory) hai — ise khali nahi chhod sakte.`);
+        invalidIds.add(`f_${f.key}`);
+        values[f.key] = NaN;
+        return;
+      }
+
+      const num = Number(raw);
+      if (!Number.isFinite(num) || !Number.isInteger(num) || num < 0) {
+        errors.push(`"${f.label}" mein sahi positive number (0 ya usse bada) daalein.`);
+        invalidIds.add(`f_${f.key}`);
+        values[f.key] = NaN;
+        return;
+      }
+
+      if (f.min > 0 && num < f.min) {
+        errors.push(`"${f.label}" ka maan kam se kam ${f.min} hona chahiye (0 allowed nahi hai).`);
+        invalidIds.add(`f_${f.key}`);
+      }
+
+      values[f.key] = num;
+    });
+
+    // 2. Rule: Total Houses Visited (Today) == No. of 'L' Houses (Today) + No. of 'X' Houses (Today)
+    const hasHouseNums = !Number.isNaN(values.houses_visited) && !Number.isNaN(values.l_houses) && !Number.isNaN(values.x_houses);
+    const expectedHouses = hasHouseNums ? (values.l_houses + values.x_houses) : 0;
+    const housesMatch = hasHouseNums && (values.houses_visited === expectedHouses);
+
+    if (hasHouseNums && !housesMatch) {
+      errors.push(
+        `Houses Calculation Error: Total Houses Visited (${values.houses_visited}) aur 'L' Houses (${values.l_houses}) + 'X' Houses (${values.x_houses}) = ${expectedHouses} barabar nahi hain! Dono barabar hone chahiye.`
+      );
+      invalidIds.add("f_houses_visited");
+      invalidIds.add("f_l_houses");
+      invalidIds.add("f_x_houses");
+    }
+
+    // 3. Rule: Persons Examined in 'L' Houses by Teams [1] > Total Houses Visited by Teams (Today) (Strictly greater, NOT equal)
+    const hasPersonNums = !Number.isNaN(values.persons_l) && !Number.isNaN(values.houses_visited);
+    const personsGreaterThanHouses = hasPersonNums && (values.persons_l > values.houses_visited);
+
+    if (hasPersonNums && !personsGreaterThanHouses) {
+      errors.push(
+        `Persons Examined Error: Persons Examined in 'L' Houses [1] (${values.persons_l}) hamesha Total Houses Visited (${values.houses_visited}) se ZYADA (>) hona chahiye — barabar (=) ya kam (<) entry valid nahi hai!`
+      );
+      invalidIds.add("f_persons_l");
+      invalidIds.add("f_houses_visited");
+    }
+
+    if (highlightErrors) {
+      invalidIds.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.classList.add("input-error");
+      });
+    }
+
+    return {
+      isValid: errors.length === 0,
+      errors,
+      invalidIds: Array.from(invalidIds),
+      values,
+      housesMatch,
+      expectedHouses,
+      personsGreaterThanHouses
+    };
+  }
+
+  function renderLiveValidationBox(v) {
+    const box = document.getElementById("liveValidationBox");
+    const allFilled = ENTRY_FIELD_DEFS.every(f => {
+      const val = v.values[f.key];
+      return !Number.isNaN(val) && val >= f.min;
+    });
+
+    const hvText = Number.isNaN(v.values.houses_visited) ? "?" : v.values.houses_visited;
+    const lhText = Number.isNaN(v.values.l_houses) ? "?" : v.values.l_houses;
+    const xhText = Number.isNaN(v.values.x_houses) ? "?" : v.values.x_houses;
+    const plText = Number.isNaN(v.values.persons_l) ? "?" : v.values.persons_l;
+
+    box.className = `validation-box ${v.isValid ? "all-ok" : "has-err"}`;
+    box.innerHTML = `
+      <div class="val-rule">
+        <span>${allFilled ? "✅" : "❌"}</span>
+        <span>Rule 1 (Mandatory): Sabhi 11 fields bhare hona zaroori hai (Teams, Houses Visited & Persons in 'L' Houses > 0).</span>
+      </div>
+      <div class="val-rule">
+        <span>${v.housesMatch ? "✅" : "❌"}</span>
+        <span>Rule 2 (Houses Check): Houses Visited (${hvText}) = 'L' Houses (${lhText}) + 'X' Houses (${xhText}) [${v.expectedHouses}] ${v.housesMatch ? "— Barabar Hai" : "— BARABAR NAHI HAI!"}</span>
+      </div>
+      <div class="val-rule">
+        <span>${v.personsGreaterThanHouses ? "✅" : "❌"}</span>
+        <span>Rule 3 (Persons Check): Persons Examined in 'L' Houses (${plText}) > Houses Visited (${hvText}) ${v.personsGreaterThanHouses ? "— Sahi Hai (Zyada Hai)" : "— GALAT HAI (Houses Visited se zyada hona chahiye, barabar nahi!)"}</span>
+      </div>
+    `;
+  }
+
+  function onEntryFieldChange() {
+    const v = validateDailyEntryForm(true);
+    renderLiveValidationBox(v);
     updateLiveCalc();
   }
 
@@ -1174,16 +1344,31 @@
       return;
     }
 
-    // Strict Current-Day Only Guard (Blocks both Past & Future Dates)
+    // 1. Strict Current-Day Only Guard
     if (report_date !== TODAY_IST) {
       const reason = isPastDate(report_date)
         ? `Purani date (${formatDisplayDate(report_date)}) nikal chuki hai — ismein operator change nahi kar sakta!`
         : `Aane wali date (${formatDisplayDate(report_date)}) ki advance entry allowed nahi hai!`;
 
-      showBanner(`⛔ Date Locked: ${reason} Sirf aaj (${formatDisplayDate(TODAY_IST)}) ki entry ho sakti hai.`, "warn");
+      showBanner(`⛔ Date Locked: ${reason} Sirf aaj (${formatDisplayDate(TODAY_IST)}) ki entry ho sakti hai.`, "err");
       alert(`Date Locked!\n\n${reason}\n\nSirf Aaj ki Date (${formatDisplayDate(TODAY_IST)}) mein entry allowed hai.`);
       document.getElementById("entryDate").value = TODAY_IST;
       populateEntryForm();
+      return;
+    }
+
+    // 2. Strict Mandatory + Formula Validation Guard
+    const v = validateDailyEntryForm(true);
+    renderLiveValidationBox(v);
+
+    if (!v.isValid) {
+      const firstErr = v.errors[0];
+      showBanner(`⛔ Galat Entry Roki Gayi: ${firstErr}`, "err");
+      alert(`⛔ Entry Save Nahi Ho Sakti! Kripya niche di gayi galtiyan theek karein:\n\n• ${v.errors.join("\n• ")}`);
+      if (v.invalidIds.length > 0) {
+        const firstEl = document.getElementById(v.invalidIds[0]);
+        if (firstEl) firstEl.focus();
+      }
       return;
     }
 
@@ -1191,17 +1376,17 @@
       report_date,
       facility_id,
       facility_name: facObj.name,
-      teams: Number(document.getElementById("f_teams").value) || 0,
-      houses_visited: Number(document.getElementById("f_houses_visited").value) || 0,
-      l_houses: Number(document.getElementById("f_l_houses").value) || 0,
-      x_houses: Number(document.getElementById("f_x_houses").value) || 0,
-      persons_l: Number(document.getElementById("f_persons_l").value) || 0,
-      x_converted_l: Number(document.getElementById("f_x_converted_l").value) || 0,
-      persons_x: Number(document.getElementById("f_persons_x").value) || 0,
-      x_left: Number(document.getElementById("f_x_left").value) || 0,
-      l_checked_sup: Number(document.getElementById("f_l_checked_sup").value) || 0,
-      unexamined_sup: Number(document.getElementById("f_unexamined_sup").value) || 0,
-      suspects: Number(document.getElementById("f_suspects").value) || 0,
+      teams: v.values.teams,
+      houses_visited: v.values.houses_visited,
+      l_houses: v.values.l_houses,
+      x_houses: v.values.x_houses,
+      persons_l: v.values.persons_l,
+      x_converted_l: v.values.x_converted_l,
+      persons_x: v.values.persons_x,
+      x_left: v.values.x_left,
+      l_checked_sup: v.values.l_checked_sup,
+      unexamined_sup: v.values.unexamined_sup,
+      suspects: v.values.suspects,
       updated_at: new Date().toISOString()
     };
 
@@ -1284,10 +1469,11 @@
     const village_name = document.getElementById("t_village").value.trim();
     const team_member = document.getElementById("t_member").value.trim();
     const mobile_number = document.getElementById("t_mobile").value.trim();
-    const total_house_survey = Number(document.getElementById("t_houses").value) || 0;
+    const housesRaw = document.getElementById("t_houses").value.trim();
+    const total_house_survey = Number(housesRaw);
 
-    if (!secObj || !village_name || !team_member || !mobile_number) {
-      alert("Kripya Sector, Village Name, Team Member aur Mobile Number zaroor bharein.");
+    if (!secObj || !village_name || !team_member || !mobile_number || housesRaw === "" || total_house_survey < 0) {
+      alert("Kripya Sector, Village Name, Team Member, Mobile Number aur Total House Survey sabhi mandatory fields bharein.");
       return;
     }
     if (!/^[6-9]\d{9}$/.test(mobile_number)) {
